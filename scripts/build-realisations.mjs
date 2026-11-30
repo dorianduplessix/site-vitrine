@@ -1,6 +1,7 @@
-import {readFile,readdir,mkdir,writeFile,unlink} from 'node:fs/promises';
-import {basename,dirname,join} from 'node:path';
+import {readFile,readdir,mkdir,writeFile,unlink,stat} from 'node:fs/promises';
+import {basename,dirname,join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const contentDir=join(root,'content','realisations');
@@ -9,11 +10,35 @@ const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
 const services={
-  'renovation-salle-deau':{label:'Rénovation de salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Rénovation salle d’eau Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Création et rénovation de salle d’eau autour de Lorient et Quimperlé : réseaux, douche, WC, vasque, étanchéité, peinture et finitions.'},
-  'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture, enduit et placo Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Préparation des supports, enduit, bandes, placo et peinture intérieure autour de Lorient et Quimperlé. Intervention directe avec Dorian.'},
-  'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux et dépannage Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Dépannage, réparations et petits travaux autour de Lorient et Quimperlé : fixations, sanitaire, équipements et remise en état.'},
-  'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Travaux bois et menuiserie Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Travaux bois, fabrication de volets, abris, ponçage et lasure autour de Lorient et Quimperlé. Découvrez les réalisations publiées.'},
-  'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Maintenance et remise en état de logements autour de Lorient et Quimperlé pour propriétaires, bailleurs et agences immobilières.'}
+  'renovation-salle-deau':{label:'Rénovation de salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Salle d’eau Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Création et rénovation de salle d’eau autour de Lorient et Quimperlé : réseaux, douche, WC, vasque, étanchéité, peinture et finitions.'},
+  'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture-placo Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Préparation des supports, enduit, bandes, placo et peinture intérieure autour de Lorient et Quimperlé. Intervention directe avec Dorian.'},
+  'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Dépannage, réparations et petits travaux autour de Lorient et Quimperlé : fixations, sanitaire, équipements et remise en état.'},
+  'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Travaux bois, fabrication de volets, abris, ponçage et lasure autour de Lorient et Quimperlé. Découvrez les réalisations publiées.'},
+  'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière | Duplessix Multi-Services',seoDescription:'Maintenance et remise en état de logements autour de Lorient et Quimperlé pour propriétaires, bailleurs et agences immobilières.'}
+};
+
+const serviceFaqs={
+  'renovation-salle-deau':[
+    ['Peut-on remplacer uniquement la douche ou le meuble ?','Oui. Une rénovation peut être partielle si les supports et les réseaux existants le permettent.'],
+    ['Dans quelles communes intervenez-vous ?','Principalement à Guidel, Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et dans les communes voisines.'],
+    ['Le devis est-il gratuit ?','Oui, après un premier échange et, lorsque c’est nécessaire, une visite du logement.']
+  ],
+  'petits-travaux':[
+    ['Intervenez-vous pour une seule petite réparation ?','Oui, lorsque la demande entre dans le champ d’intervention et que le déplacement reste cohérent.'],
+    ['Peut-on regrouper plusieurs réparations lors d’une même intervention ?','Oui. Regrouper plusieurs petits travaux dans un même logement permet de limiter les déplacements et de traiter plusieurs besoins avec un seul interlocuteur.'],
+    ['Comment obtenir une première estimation ?','Décrivez les travaux et envoyez quelques photographies avec les dimensions utiles. Dorian pourra vérifier la faisabilité, demander les informations manquantes et indiquer si une visite est nécessaire avant le devis.'],
+    ['Dans quelles communes intervenez-vous ?','Principalement dans un rayon d’environ 30 kilomètres autour de Guidel, notamment à Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et dans les communes voisines. Le déplacement dépend aussi de la nature et du volume des travaux.'],
+    ['Travaillez-vous pour les propriétaires et les agences ?','Oui. Les remises en état, remplacements d’équipements et réparations entre deux locations peuvent être organisés avec le propriétaire, le bailleur ou l’agence.'],
+    ['Quels travaux ne prenez-vous pas en charge ?','La faisabilité est confirmée au premier échange. Si la demande ne correspond pas aux compétences, aux assurances ou au volume de chantier adapté à l’entreprise, Dorian vous l’indique clairement avant l’établissement d’un devis.']
+  ],
+  'maintenance-immobiliere':[
+    ['Intervenez-vous entre deux locations ?','Oui. Plusieurs réparations, reprises de finition ou remplacements d’équipements peuvent être regroupés afin de préparer le logement avant l’arrivée d’un nouvel occupant.'],
+    ['Travaillez-vous avec les agences immobilières et les bailleurs ?','Oui. L’intervention peut être organisée avec une agence, un propriétaire bailleur ou un gestionnaire, selon une liste de travaux et un périmètre validés à l’avance.'],
+    ['Pouvez-vous intervenir directement avec le locataire ?','Oui, à condition que le propriétaire ou l’agence ait validé le périmètre et transmis les informations nécessaires pour organiser l’accès.'],
+    ['Peut-on regrouper plusieurs réparations dans un même logement ?','Oui. C’est même le fonctionnement le plus adapté pour une remise en état avant relocation ou après un état des lieux.'],
+    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines.'],
+    ['Fournissez-vous un compte rendu ?','Un retour accompagné de photographies peut être prévu pour permettre au donneur d’ordre de suivre l’intervention à distance.']
+  ]
 };
 
 const serviceEvidence={
@@ -89,6 +114,25 @@ const pageUrl=slug=>`/realisations/${slug}`;
 const absoluteUrl=value=>`https://renovation-guidel.fr${normalizePath(value)}`;
 const businessId='https://renovation-guidel.fr/#business';
 const brandLogo='/assets/brand/logo-duplessix-multi-services.png';
+
+async function writeIfChanged(path,content){
+  let current;
+  try{current=await readFile(path,'utf8');}catch{}
+  if(current===content)return false;
+  await writeFile(path,content,'utf8');
+  return true;
+}
+
+async function lastModifiedDate(path){
+  const repoPath=relative(root,path).replaceAll('\\','/');
+  try{
+    const dirty=execFileSync('git',['status','--porcelain','--',repoPath],{cwd:root,encoding:'utf8'}).trim();
+    if(dirty)return new Date().toISOString().slice(0,10);
+    const committed=execFileSync('git',['log','-1','--format=%cs','--',repoPath],{cwd:root,encoding:'utf8'}).trim();
+    if(committed)return committed;
+  }catch{}
+  return (await stat(path)).mtime.toISOString().slice(0,10);
+}
 
 function breadcrumbSchema(items){
   return {
@@ -254,28 +298,40 @@ async function updateServicePages(entries){
     html=html.replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${esc(service.seoTitle)}">`);
     html=html.replace(/<meta name="twitter:description" content="[^"]*">/,`<meta name="twitter:description" content="${esc(service.seoDescription)}">`);
     const pageAbsolute=absoluteUrl(service.url);
+    const graph=[
+      {
+        '@type':'Service',
+        '@id':`${pageAbsolute}#service`,
+        name:service.label,
+        serviceType:service.label,
+        description:service.seoDescription,
+        url:pageAbsolute,
+        areaServed:(['petits-travaux','maintenance-immobiliere'].includes(key)
+          ? ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Gestel','Lanester','Caudan','Larmor-Plage','Pont-Scorff','Hennebont','Clohars-Carnoët']
+          : ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Hennebont']
+        ).map(name=>({'@type':'City',name})),
+        provider:{'@type':'HomeAndConstructionBusiness','@id':businessId,name:'Duplessix Multi-Services',url:'https://renovation-guidel.fr/',telephone:'+33659735020'}
+      },
+      breadcrumbSchema([
+        {name:'Accueil',url:'/'},
+        {name:'Services',url:'/#services'},
+        {name:service.label,url:service.url}
+      ])
+    ];
+    if(serviceFaqs[key]){
+      graph.push({
+        '@type':'FAQPage',
+        '@id':`${pageAbsolute}#faq`,
+        mainEntity:serviceFaqs[key].map(([name,text])=>({
+          '@type':'Question',
+          name,
+          acceptedAnswer:{'@type':'Answer',text}
+        }))
+      });
+    }
     const serviceSchema={
       '@context':'https://schema.org',
-      '@graph':[
-        {
-          '@type':'Service',
-          '@id':`${pageAbsolute}#service`,
-          name:service.label,
-          serviceType:service.label,
-          description:service.seoDescription,
-          url:pageAbsolute,
-          areaServed:(['petits-travaux','maintenance-immobiliere'].includes(key)
-            ? ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Gestel','Lanester','Caudan','Larmor-Plage','Pont-Scorff','Hennebont','Clohars-Carnoët']
-            : ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Hennebont']
-          ).map(name=>({'@type':'City',name})),
-          provider:{'@type':'HomeAndConstructionBusiness','@id':businessId,name:'Duplessix Multi-Services',url:'https://renovation-guidel.fr/',telephone:'+33659735020'}
-        },
-        breadcrumbSchema([
-          {name:'Accueil',url:'/'},
-          {name:'Services',url:'/#services'},
-          {name:service.label,url:service.url}
-        ])
-      ]
+      '@graph':graph
     };
     const seoStart='<!-- SEO_STRUCTURED_DATA_DEBUT -->';
     const seoEnd='<!-- SEO_STRUCTURED_DATA_FIN -->';
@@ -292,7 +348,7 @@ async function updateServicePages(entries){
     const block=`${start}${serviceSection(entries.filter(entry=>entry.services.includes(key)),key)}${end}`;
     const pattern=new RegExp(`${start}[\\s\\S]*?${end}`);
     html=pattern.test(html)?html.replace(pattern,block):html.replace('</article>',`${block}</article>`);
-    await writeFile(path,html,'utf8');
+    await writeIfChanged(path,html);
   }
 }
 
@@ -310,25 +366,30 @@ async function updateSitemap(entries){
     '/services/exterieurs',
     '/services/maintenance-immobiliere'
   ];
-  const staticLastmod={
-    '/':'2026-11-16',
-    '/realisations':'2026-11-25',
-    '/contact':'2026-11-23',
-    '/zone-intervention':'2026-11-03',
-    '/plan-du-site':'2026-11-16',
-    '/services/renovation-salle-deau':'2026-11-24',
-    '/services/enduit-peinture-placo':'2026-11-24',
-    '/services/petits-travaux':'2026-11-25',
-    '/services/exterieurs':'2026-11-25',
-    '/services/maintenance-immobiliere':'2026-11-25'
+  const staticFiles={
+    '/':'index.html',
+    '/a-propos':'a-propos.html',
+    '/realisations':'realisations.html',
+    '/contact':'contact.html',
+    '/zone-intervention':'zone-intervention.html',
+    '/plan-du-site':'plan-du-site.html',
+    '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
+    '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
+    '/services/petits-travaux':'services/petits-travaux.html',
+    '/services/exterieurs':'services/exterieurs.html',
+    '/services/maintenance-immobiliere':'services/maintenance-immobiliere.html'
   };
-  const urls=staticPaths.map(path=>`<url><loc>https://renovation-guidel.fr${path}</loc><lastmod>${staticLastmod[path]||'2026-10-21'}</lastmod></url>`);
+  const urls=[];
+  for(const path of staticPaths){
+    const lastmod=await lastModifiedDate(join(distDir,staticFiles[path]));
+    urls.push(`<url><loc>https://renovation-guidel.fr${path}</loc><lastmod>${lastmod}</lastmod></url>`);
+  }
   for(const entry of entries){
     const lastmod=`<lastmod>${entry.modified||entry.date||'2026-10-21'}</lastmod>`;
     urls.push(`<url><loc>https://renovation-guidel.fr${pageUrl(entry.slug)}</loc>${lastmod}</url>`);
   }
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.join('\n  ')}\n</urlset>\n`;
-  await writeFile(join(distDir,'sitemap.xml'),sitemap,'utf8');
+  await writeIfChanged(join(distDir,'sitemap.xml'),sitemap);
 }
 
 async function updateHomepagePerformance(){
@@ -337,7 +398,7 @@ async function updateHomepagePerformance(){
   const preload='<link rel="preload" as="image" href="/assets/photos/dorian-duplessix-768.webp" imagesrcset="/assets/photos/dorian-duplessix-768.webp 768w, /assets/photos/dorian-duplessix.webp 1013w" imagesizes="(max-width: 900px) calc(100vw - 40px), 480px" fetchpriority="high">';
   if(!html.includes('rel="preload" as="image"')){
     html=html.replace('</head>',`${preload}</head>`);
-    await writeFile(path,html,'utf8');
+    await writeIfChanged(path,html);
   }
 }
 
@@ -353,7 +414,7 @@ async function updateSharedAssetVersions(directory=distDir){
     const updated=html
       .replace(/\/assets\/styles\.css\?v=[^"]+/g,'/assets/styles.css?v=audit-1')
       .replace(/\/assets\/site\.js\?v=[^"]+/g,'/assets/site.js?v=mobile-cta-analytics-1');
-    if(updated!==html)await writeFile(path,updated,'utf8');
+    if(updated!==html)await writeIfChanged(path,updated);
   }
 }
 
@@ -372,9 +433,9 @@ await mkdir(outputDir,{recursive:true});
 for(const file of await readdir(outputDir)){
   if(file.endsWith('.html'))await unlink(join(outputDir,file));
 }
-await writeFile(join(distDir,'realisations.html'),renderListing(entries),'utf8');
+await writeIfChanged(join(distDir,'realisations.html'),renderListing(entries));
 for(const entry of entries){
-  await writeFile(join(outputDir,`${entry.slug}.html`),renderDetail(entry),'utf8');
+  await writeIfChanged(join(outputDir,`${entry.slug}.html`),renderDetail(entry));
 }
 await updateServicePages(entries);
 await updateSitemap(entries);
