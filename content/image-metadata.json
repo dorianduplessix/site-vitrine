@@ -1,7 +1,7 @@
 {
   "/assets/photos/atelier-osb-interieur.webp": {
-    "width": 1672,
-    "height": 941,
+    "width": 1400,
+    "height": 788,
     "variant": {
       "path": "/assets/photos/atelier-osb-interieur-768.webp",
       "width": 768,
@@ -9,8 +9,8 @@
     }
   },
   "/assets/photos/cabanon-avant-apres.webp": {
-    "width": 1024,
-    "height": 1536,
+    "width": 933,
+    "height": 1400,
     "variant": {
       "path": "/assets/photos/cabanon-avant-apres-768.webp",
       "width": 768,
@@ -18,8 +18,8 @@
     }
   },
   "/assets/photos/carport.webp": {
-    "width": 1448,
-    "height": 1086,
+    "width": 1280,
+    "height": 960,
     "variant": {
       "path": "/assets/photos/carport-768.webp",
       "width": 768,
@@ -27,8 +27,8 @@
     }
   },
   "/assets/photos/charpente-ossature-interieure.webp": {
-    "width": 1122,
-    "height": 1402,
+    "width": 1120,
+    "height": 1400,
     "variant": {
       "path": "/assets/photos/charpente-ossature-interieure-768.webp",
       "width": 768,
@@ -45,8 +45,8 @@
     }
   },
   "/assets/photos/grange-etat-initial.webp": {
-    "width": 1672,
-    "height": 941,
+    "width": 1400,
+    "height": 788,
     "variant": {
       "path": "/assets/photos/grange-etat-initial-768.webp",
       "width": 768,
@@ -54,8 +54,8 @@
     }
   },
   "/assets/photos/ossature-bois-grange.webp": {
-    "width": 1672,
-    "height": 941,
+    "width": 1400,
+    "height": 788,
     "variant": {
       "path": "/assets/photos/ossature-bois-grange-768.webp",
       "width": 768,
@@ -63,8 +63,8 @@
     }
   },
   "/assets/photos/ossature-bois-panneaux-osb.webp": {
-    "width": 1122,
-    "height": 1402,
+    "width": 1120,
+    "height": 1400,
     "variant": {
       "path": "/assets/photos/ossature-bois-panneaux-osb-768.webp",
       "width": 768,
@@ -189,8 +189,8 @@
     }
   },
   "/assets/photos/remplacement-toiture-01-avant-detail.webp": {
-    "width": 1024,
-    "height": 1536,
+    "width": 933,
+    "height": 1400,
     "variant": {
       "path": "/assets/photos/remplacement-toiture-01-avant-detail-768.webp",
       "width": 768,
@@ -198,8 +198,8 @@
     }
   },
   "/assets/photos/remplacement-toiture-02-avant-ensemble.webp": {
-    "width": 842,
-    "height": 1869,
+    "width": 631,
+    "height": 1400,
     "variant": {
       "path": "/assets/photos/remplacement-toiture-02-avant-ensemble-768.webp",
       "width": 768,
@@ -413,16 +413,16 @@
     "height": 1086
   },
   "/assets/photos/remplacement-plancher-03-plancher-degrade.webp": {
-    "width": 1536,
-    "height": 1024
+    "width": 1400,
+    "height": 933
   },
   "/assets/photos/remplacement-plancher-04-depose-plancher.webp": {
-    "width": 1536,
-    "height": 1024
+    "width": 1400,
+    "height": 933
   },
   "/assets/photos/remplacement-plancher-05-bois-pourri.webp": {
-    "width": 1536,
-    "height": 1024
+    "width": 1280,
+    "height": 853
   },
   "/assets/photos/remplacement-plancher-06-dalles-osb.webp": {
     "width": 1536,

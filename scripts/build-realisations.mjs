@@ -113,7 +113,7 @@ const slugFromFile=file=>basename(file,'.json');
 const pageUrl=slug=>`/realisations/${slug}`;
 const absoluteUrl=value=>`https://renovation-guidel.fr${normalizePath(value)}`;
 const businessId='https://renovation-guidel.fr/#business';
-const brandLogo='/assets/brand/logo-duplessix-multi-services.png';
+const defaultShareImage='/assets/brand/og-duplessix-multi-services.webp';
 
 async function writeIfChanged(path,content){
   let current;
@@ -157,7 +157,7 @@ function footer(){
 
 function head({title,description,canonical,image,type='website',structuredData=[]}){
   const absolute=`https://renovation-guidel.fr${canonical}`;
-  const shareImage=image||brandLogo;
+  const shareImage=image||defaultShareImage;
   const imageUrl=`https://renovation-guidel.fr${esc(normalizePath(shareImage))}`;
   const imageMeta=`<meta property="og:image" content="${imageUrl}">\n  <meta name="twitter:image" content="${imageUrl}">`;
   const jsonLd=structuredData.length?`  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':structuredData}).replace(/</g,'\\u003c')}</script>\n`:'';
@@ -170,6 +170,7 @@ function head({title,description,canonical,image,type='website',structuredData=[
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${absolute}">
   <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css?v=audit-1">
   <meta name="theme-color" content="#102a34">
   <meta property="og:type" content="${type}">
@@ -395,11 +396,20 @@ async function updateSitemap(entries){
 async function updateHomepagePerformance(){
   const path=join(distDir,'index.html');
   let html=await readFile(path,'utf8');
+  const homepageTitle='Duplessix Multi-Services | Travaux autour de Lorient';
+  html=html
+    .replace(/<title>[^<]*<\/title>/,`<title>${homepageTitle}</title>`)
+    .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${homepageTitle}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${homepageTitle}">`)
+    .replace('"url":"https://renovation-guidel.fr/assets/brand/logo-duplessix-multi-services.png","width":1254,"height":1254','"url":"https://renovation-guidel.fr/assets/brand/logo-duplessix-multi-services.png","width":384,"height":384')
+    .replace(/<h1>Vous savez qui intervient <span>chez vous\.<\/span><\/h1>/,'<h1>Artisan multiservices pour vos <span>travaux et rénovations.</span></h1>')
+    .replace(/<div class="review-track" data-review-track tabindex="0" aria-label="Les 13 avis clients Google">/,'<div class="review-track" data-review-track tabindex="0" role="region" aria-label="Les 13 avis clients Google">')
+    .replace(/<div class="stars" aria-label="5 étoiles sur 5">/g,'<div class="stars" role="img" aria-label="5 étoiles sur 5">');
   const preload='<link rel="preload" as="image" href="/assets/photos/dorian-duplessix-768.webp" imagesrcset="/assets/photos/dorian-duplessix-768.webp 768w, /assets/photos/dorian-duplessix.webp 1013w" imagesizes="(max-width: 900px) calc(100vw - 40px), 480px" fetchpriority="high">';
   if(!html.includes('rel="preload" as="image"')){
     html=html.replace('</head>',`${preload}</head>`);
-    await writeIfChanged(path,html);
   }
+  await writeIfChanged(path,html);
 }
 
 async function updateSharedAssetVersions(directory=distDir){
@@ -411,9 +421,22 @@ async function updateSharedAssetVersions(directory=distDir){
     }
     if(!item.name.endsWith('.html'))continue;
     let html=await readFile(path,'utf8');
-    const updated=html
+    let updated=html
       .replace(/\/assets\/styles\.css\?v=[^"]+/g,'/assets/styles.css?v=audit-1')
-      .replace(/\/assets\/site\.js\?v=[^"]+/g,'/assets/site.js?v=mobile-cta-analytics-1');
+      .replace(/\/assets\/site\.js\?v=[^"]+/g,'/assets/site.js?v=mobile-cta-analytics-1')
+      .replace(/(<meta property="og:image" content=")https:\/\/renovation-guidel\.fr\/assets\/brand\/logo-duplessix-multi-services\.png(">)/g,'$1https://renovation-guidel.fr/assets/brand/og-duplessix-multi-services.webp$2')
+      .replace(/(<meta name="twitter:image" content=")https:\/\/renovation-guidel\.fr\/assets\/brand\/logo-duplessix-multi-services\.png(">)/g,'$1https://renovation-guidel.fr/assets/brand/og-duplessix-multi-services.webp$2')
+      .replace(/<meta name="twitter:card" content="summary">/g,'<meta name="twitter:card" content="summary_large_image">');
+    if(updated.includes('og-duplessix-multi-services.webp')){
+      updated=updated
+        .replace(/<meta property="og:image:width" content="1254">/g,'<meta property="og:image:width" content="1200">')
+        .replace(/<meta property="og:image:height" content="1254">/g,'<meta property="og:image:height" content="630">')
+        .replace(/<meta property="og:image:alt" content="Logo Duplessix Multi-Services">/g,'<meta property="og:image:alt" content="Dorian Duplessix et plusieurs réalisations de Duplessix Multi-Services">')
+        .replace(/<meta name="twitter:image:alt" content="Logo Duplessix Multi-Services">/g,'<meta name="twitter:image:alt" content="Dorian Duplessix et plusieurs réalisations de Duplessix Multi-Services">');
+    }
+    if(!updated.includes('rel="apple-touch-icon"')){
+      updated=updated.replace(/(<link rel="icon"[^>]*>)/,'$1<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">');
+    }
     if(updated!==html)await writeIfChanged(path,updated);
   }
 }
