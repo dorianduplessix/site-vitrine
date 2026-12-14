@@ -23,6 +23,14 @@ const serviceFaqs={
     ['Dans quelles communes intervenez-vous ?','Principalement à Guidel, Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et dans les communes voisines.'],
     ['Le devis est-il gratuit ?','Oui, après un premier échange et, lorsque c’est nécessaire, une visite du logement.']
   ],
+  'enduit-peinture-placo':[
+    ['Intervenez-vous pour reprendre un seul mur abîmé ?','Oui. L’intervention peut concerner un mur ou un plafond présentant des trous, des fissures, un ancien enduit dégradé ou une surface irrégulière. L’état du support doit être vérifié avant de définir les reprises nécessaires.'],
+    ['Quelles étapes sont prévues avant la mise en peinture ?','Selon l’état du support, la préparation peut comprendre le grattage, le rebouchage, l’enduit, le ratissage, le ponçage et l’application d’une couche d’apprêt avant les couches de finition.'],
+    ['Réalisez-vous les bandes et les finitions sur plaques de plâtre ?','Oui. Dorian réalise la pose de plaques de plâtre, les bandes à joint, l’enduit et la préparation avant peinture pour des cloisons sèches ou des reprises localisées.'],
+    ['Pouvez-vous peindre les murs et les plafonds d’un logement complet ?','Oui, selon la surface, l’état des supports et le calendrier du chantier. Un appartement rénové à Lorient a notamment reçu une couche d’apprêt puis deux couches de peinture sur les murs et les plafonds.'],
+    ['Réalisez-vous des enduits à la chaux sur des murs anciens ?','Oui, lorsque le support et le résultat recherché s’y prêtent. Une réalisation publiée présente l’application d’un enduit à la chaux en plusieurs couches sur un mur en pierre, avec une finition rustique.'],
+    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines.']
+  ],
   'petits-travaux':[
     ['Intervenez-vous pour une seule petite réparation ?','Oui, lorsque la demande entre dans le champ d’intervention et que le déplacement reste cohérent.'],
     ['Peut-on regrouper plusieurs réparations lors d’une même intervention ?','Oui. Regrouper plusieurs petits travaux dans un même logement permet de limiter les déplacements et de traiter plusieurs besoins avec un seul interlocuteur.'],
@@ -38,6 +46,14 @@ const serviceFaqs={
     ['Peut-on regrouper plusieurs réparations dans un même logement ?','Oui. C’est même le fonctionnement le plus adapté pour une remise en état avant relocation ou après un état des lieux.'],
     ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines.'],
     ['Fournissez-vous un compte rendu ?','Un retour accompagné de photographies peut être prévu pour permettre au donneur d’ordre de suivre l’intervention à distance.']
+  ],
+  'exterieurs':[
+    ['Réparez-vous les ouvrages en bois avant d’envisager leur remplacement ?','Oui. Dorian vérifie d’abord si une réparation, une consolidation ou une remise en protection reste pertinente. Le remplacement complet est proposé lorsque l’état de l’ouvrage ne permet pas une réparation cohérente.'],
+    ['Pouvez-vous fabriquer des volets à l’identique des anciens ?','Oui, selon le modèle existant et les contraintes de pose. Une réalisation publiée présente la fabrication complète de volets en bois exotique reproduits à l’identique.'],
+    ['Réalisez-vous le ponçage et la lasure des ouvrages extérieurs ?','Oui. Les interventions peuvent comprendre le décapage ou le ponçage, les réparations nécessaires puis l’application d’une nouvelle protection. Des chantiers publiés concernent notamment un cabanon et un garde-corps en bois.'],
+    ['Construisez-vous des abris et des espaces de stockage en bois ?','Oui, après validation de l’implantation, des dimensions, des supports et des contraintes du chantier. Les réalisations publiées comprennent un abri pour bois de chauffage et un local de stockage en ossature bois et panneaux OSB.'],
+    ['Intervenez-vous sur des fenêtres anciennes ?','Les réparations ponctuelles peuvent être étudiées selon l’état de la menuiserie. Une réalisation publiée présente le remplacement de carreaux simples sur des fenêtres du XVIIIe siècle avec une pose traditionnelle au mastic.'],
+    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines. Un déplacement plus éloigné reste exceptionnel et doit être validé avant le devis.']
   ]
 };
 
@@ -287,6 +303,11 @@ function serviceAreaSection(){
   return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p></section>`;
 }
 
+function serviceFaqSection(entries){
+  if(!entries?.length)return '';
+  return `<div class="faq"><h2>Questions fréquentes</h2>${entries.map(([question,answer])=>`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div>`;
+}
+
 async function updateServicePages(entries){
   for(const [key,service] of Object.entries(services)){
     const path=join(distDir,'services',service.file);
@@ -343,6 +364,14 @@ async function updateServicePages(entries){
     const end='<!-- REALISATIONS_LIEES_FIN -->';
     const areaStart='<!-- SERVICE_AREA_DEBUT -->';
     const areaEnd='<!-- SERVICE_AREA_FIN -->';
+    const faqStart='<!-- SERVICE_FAQ_DEBUT -->';
+    const faqEnd='<!-- SERVICE_FAQ_FIN -->';
+    if(serviceFaqs[key]){
+      const faqBlock=`${faqStart}${serviceFaqSection(serviceFaqs[key])}${faqEnd}`;
+      const faqPattern=new RegExp(`${faqStart}[\\s\\S]*?${faqEnd}`);
+      if(faqPattern.test(html))html=html.replace(faqPattern,faqBlock);
+      else if(!html.includes('<div class="faq">'))html=html.replace(areaStart,`${faqBlock}${areaStart}`);
+    }
     const areaBlock=`${areaStart}${serviceAreaSection()}${areaEnd}`;
     const areaPattern=new RegExp(`${areaStart}[\\s\\S]*?${areaEnd}`);
     html=areaPattern.test(html)?html.replace(areaPattern,areaBlock):html.replace(start,`${areaBlock}${start}`);
@@ -409,6 +438,47 @@ async function updateHomepagePerformance(){
   if(!html.includes('rel="preload" as="image"')){
     html=html.replace('</head>',`${preload}</head>`);
   }
+  const seoStart='<!-- SEO_STRUCTURED_DATA_DEBUT -->';
+  const seoEnd='<!-- SEO_STRUCTURED_DATA_FIN -->';
+  const seoPattern=new RegExp(`${seoStart}<script type="application/ld\\+json">([\\s\\S]*?)<\\/script>${seoEnd}`);
+  const seoMatch=html.match(seoPattern);
+  if(seoMatch){
+    const schema=JSON.parse(seoMatch[1]);
+    const business=schema['@graph']?.find(item=>item['@id']===businessId);
+    if(business){
+      business.legalName='Dorian Vincent Henry Duplessix';
+      business.foundingDate='2022';
+      business.identifier=[
+        {'@type':'PropertyValue',propertyID:'SIREN',value:'912262300'},
+        {'@type':'PropertyValue',propertyID:'SIRET',value:'91226230000045'}
+      ];
+      business.sameAs=[
+        'https://maps.google.com/maps?cid=18207711805050334791',
+        'https://www.linkedin.com/company/duplessix-multi-services/',
+        'https://www.facebook.com/p/Duplessix-Multi-Services-61596894131305/',
+        'https://www.pagesjaunes.fr/pros/65647373'
+      ];
+      const seoBlock=`${seoStart}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${seoEnd}`;
+      html=html.replace(seoPattern,seoBlock);
+    }
+  }
+  await writeIfChanged(path,html);
+}
+
+async function updateAboutIdentity(){
+  const path=join(distDir,'a-propos.html');
+  let html=await readFile(path,'utf8');
+  const seoStart='<!-- SEO_STRUCTURED_DATA_DEBUT -->';
+  const seoEnd='<!-- SEO_STRUCTURED_DATA_FIN -->';
+  const seoPattern=new RegExp(`${seoStart}<script type="application/ld\\+json">([\\s\\S]*?)<\\/script>${seoEnd}`);
+  const seoMatch=html.match(seoPattern);
+  if(!seoMatch)return;
+  const schema=JSON.parse(seoMatch[1]);
+  const person=schema['@graph']?.find(item=>item['@id']==='https://renovation-guidel.fr/a-propos#dorian');
+  if(!person)return;
+  person.sameAs=['https://fr.linkedin.com/in/dorian-duplessix-5b537bb1/'];
+  const seoBlock=`${seoStart}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${seoEnd}`;
+  html=html.replace(seoPattern,seoBlock);
   await writeIfChanged(path,html);
 }
 
@@ -463,5 +533,6 @@ for(const entry of entries){
 await updateServicePages(entries);
 await updateSitemap(entries);
 await updateHomepagePerformance();
+await updateAboutIdentity();
 await updateSharedAssetVersions();
 console.log(`Réalisations générées : ${entries.length}`);
