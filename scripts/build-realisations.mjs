@@ -257,7 +257,12 @@ function renderDetail(entry){
   const sections=(entry.sections||[]).map(section=>`<section class="realisation-section"><h2>${esc(section.title)}</h2>${(section.paragraphs||[]).map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</section>`).join('');
   const steps=(entry.steps||[]).length?`<section class="realisation-section"><h2>Travaux réalisés</h2><ul>${entry.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></section>`:'';
   const gallery=(entry.gallery||[]).length?`<section class="realisation-section"><h2>Photos du chantier</h2><div class="realisation-gallery">${entry.gallery.map(photo=>`<figure><img ${responsiveImageAttributes(photo.image,'(max-width: 760px) calc(100vw - 40px), 380px')} alt="${esc(photo.alt||entry.title)}" loading="lazy" decoding="async">${photo.caption?`<figcaption>${esc(photo.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:'';
-  const localPageBlock=entry.city==='Lorient'?`<section class="realisation-section"><h2>Travaux à Lorient</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à Lorient. <a class="text-link" href="/travaux-renovation-lorient">Consulter les prestations et les autres chantiers réalisés à Lorient</a>.</p></section>`:'';
+  const localPages={
+    Lorient:{slug:'lorient',label:'Lorient'},
+    'Quimperlé':{slug:'quimperle',label:'Quimperlé'}
+  };
+  const localPage=localPages[entry.city];
+  const localPageBlock=localPage?`<section class="realisation-section"><h2>Travaux à ${localPage.label}</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à ${localPage.label}. <a class="text-link" href="/travaux-renovation-${localPage.slug}">Consulter les prestations et les autres chantiers réalisés à ${localPage.label}</a>.</p></section>`:'';
   const serviceBlock=`<section class="realisation-services"><h2>Services associés</h2><div class="realisation-service-links">${linked.map(item=>`<a class="btn secondary" href="${item.url}">${esc(item.label)}</a>`).join('')}</div></section>`;
   const seoTitle=entry.seo_title||`${entry.title}${entry.city?` à ${entry.city}`:''} | Duplessix`;
   const seoDescription=entry.seo_description||`${entry.summary}${entry.city?` Chantier réalisé à ${entry.city}.`:''}`;
@@ -301,7 +306,7 @@ function serviceSection(entries,key){
 }
 
 function serviceAreaSection(){
-  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Pour les besoins situés à Lorient, consultez la page <a class="text-link" href="/travaux-renovation-lorient">petits travaux et rénovation à Lorient</a>.</p></section>`;
+  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Consultez les interventions locales à <a class="text-link" href="/travaux-renovation-lorient">Lorient</a> et les <a class="text-link" href="/travaux-renovation-quimperle">petits travaux et rénovations à Quimperlé</a>.</p></section>`;
 }
 
 function serviceFaqSection(entries){
@@ -391,6 +396,7 @@ async function updateSitemap(entries){
     '/contact',
     '/zone-intervention',
     '/travaux-renovation-lorient',
+    '/travaux-renovation-quimperle',
     '/plan-du-site',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -405,6 +411,7 @@ async function updateSitemap(entries){
     '/contact':'contact.html',
     '/zone-intervention':'zone-intervention.html',
     '/travaux-renovation-lorient':'travaux-renovation-lorient.html',
+    '/travaux-renovation-quimperle':'travaux-renovation-quimperle.html',
     '/plan-du-site':'plan-du-site.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
