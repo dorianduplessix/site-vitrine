@@ -258,6 +258,7 @@ function renderDetail(entry){
   const steps=(entry.steps||[]).length?`<section class="realisation-section"><h2>Travaux réalisés</h2><ul>${entry.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></section>`:'';
   const gallery=(entry.gallery||[]).length?`<section class="realisation-section"><h2>Photos du chantier</h2><div class="realisation-gallery">${entry.gallery.map(photo=>`<figure><img ${responsiveImageAttributes(photo.image,'(max-width: 760px) calc(100vw - 40px), 380px')} alt="${esc(photo.alt||entry.title)}" loading="lazy" decoding="async">${photo.caption?`<figcaption>${esc(photo.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:'';
   const localPages={
+    Guidel:{slug:'guidel',label:'Guidel'},
     Lorient:{slug:'lorient',label:'Lorient'},
     'Quimperlé':{slug:'quimperle',label:'Quimperlé'}
   };
@@ -306,7 +307,7 @@ function serviceSection(entries,key){
 }
 
 function serviceAreaSection(){
-  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Consultez les interventions locales à <a class="text-link" href="/travaux-renovation-lorient">Lorient</a> et les <a class="text-link" href="/travaux-renovation-quimperle">petits travaux et rénovations à Quimperlé</a>.</p></section>`;
+  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Consultez les interventions locales à <a class="text-link" href="/travaux-renovation-guidel">Guidel</a>, à <a class="text-link" href="/travaux-renovation-lorient">Lorient</a> et les <a class="text-link" href="/travaux-renovation-quimperle">petits travaux et rénovations à Quimperlé</a>.</p></section>`;
 }
 
 function serviceFaqSection(entries){
@@ -395,6 +396,7 @@ async function updateSitemap(entries){
     '/realisations',
     '/contact',
     '/zone-intervention',
+    '/travaux-renovation-guidel',
     '/travaux-renovation-lorient',
     '/travaux-renovation-quimperle',
     '/plan-du-site',
@@ -410,6 +412,7 @@ async function updateSitemap(entries){
     '/realisations':'realisations.html',
     '/contact':'contact.html',
     '/zone-intervention':'zone-intervention.html',
+    '/travaux-renovation-guidel':'travaux-renovation-guidel.html',
     '/travaux-renovation-lorient':'travaux-renovation-lorient.html',
     '/travaux-renovation-quimperle':'travaux-renovation-quimperle.html',
     '/plan-du-site':'plan-du-site.html',
