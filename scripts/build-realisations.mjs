@@ -257,6 +257,7 @@ function renderDetail(entry){
   const sections=(entry.sections||[]).map(section=>`<section class="realisation-section"><h2>${esc(section.title)}</h2>${(section.paragraphs||[]).map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</section>`).join('');
   const steps=(entry.steps||[]).length?`<section class="realisation-section"><h2>Travaux réalisés</h2><ul>${entry.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></section>`:'';
   const gallery=(entry.gallery||[]).length?`<section class="realisation-section"><h2>Photos du chantier</h2><div class="realisation-gallery">${entry.gallery.map(photo=>`<figure><img ${responsiveImageAttributes(photo.image,'(max-width: 760px) calc(100vw - 40px), 380px')} alt="${esc(photo.alt||entry.title)}" loading="lazy" decoding="async">${photo.caption?`<figcaption>${esc(photo.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:'';
+  const localPageBlock=entry.city==='Lorient'?`<section class="realisation-section"><h2>Travaux à Lorient</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à Lorient. <a class="text-link" href="/travaux-renovation-lorient">Consulter les prestations et les autres chantiers réalisés à Lorient</a>.</p></section>`:'';
   const serviceBlock=`<section class="realisation-services"><h2>Services associés</h2><div class="realisation-service-links">${linked.map(item=>`<a class="btn secondary" href="${item.url}">${esc(item.label)}</a>`).join('')}</div></section>`;
   const seoTitle=entry.seo_title||`${entry.title}${entry.city?` à ${entry.city}`:''} | Duplessix`;
   const seoDescription=entry.seo_description||`${entry.summary}${entry.city?` Chantier réalisé à ${entry.city}.`:''}`;
@@ -285,7 +286,7 @@ function renderDetail(entry){
   ${header()}
   <main id="contenu">
     <section class="page-hero realisation-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Accueil</a> / <a href="/realisations">Réalisations</a> / ${esc(entry.title)}</div><p class="eyebrow">${esc(linked.map(item=>item.label).join(' · '))}</p><h1>${esc(entry.title)}</h1><p class="lead">${esc(entry.summary)}</p><div class="realisation-meta">${location}${date}</div></div></section>
-    <div class="page-layout wrap"><article class="page-copy realisation-detail"><img class="feature-image realisation-cover" ${responsiveImageAttributes(entry.cover,'(max-width: 900px) calc(100vw - 40px), 760px')} alt="${esc(entry.cover_alt||entry.title)}" loading="eager" decoding="async">${sections}${steps}${gallery}${serviceBlock}</article><aside class="aside"><h3>Un projet similaire ?</h3><p>Expliquez votre besoin et joignez vos photos après le premier échange.</p><a class="btn" href="/contact">Demander un devis</a><a class="btn secondary" href="/realisations">Toutes les réalisations</a></aside></div>
+    <div class="page-layout wrap"><article class="page-copy realisation-detail"><img class="feature-image realisation-cover" ${responsiveImageAttributes(entry.cover,'(max-width: 900px) calc(100vw - 40px), 760px')} alt="${esc(entry.cover_alt||entry.title)}" loading="eager" decoding="async">${sections}${steps}${gallery}${localPageBlock}${serviceBlock}</article><aside class="aside"><h3>Un projet similaire ?</h3><p>Expliquez votre besoin et joignez vos photos après le premier échange.</p><a class="btn" href="/contact">Demander un devis</a><a class="btn secondary" href="/realisations">Toutes les réalisations</a></aside></div>
   </main>
   ${footer()}
 </body>
@@ -300,7 +301,7 @@ function serviceSection(entries,key){
 }
 
 function serviceAreaSection(){
-  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p></section>`;
+  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Pour les besoins situés à Lorient, consultez la page <a class="text-link" href="/travaux-renovation-lorient">petits travaux et rénovation à Lorient</a>.</p></section>`;
 }
 
 function serviceFaqSection(entries){
@@ -389,6 +390,7 @@ async function updateSitemap(entries){
     '/realisations',
     '/contact',
     '/zone-intervention',
+    '/travaux-renovation-lorient',
     '/plan-du-site',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -402,6 +404,7 @@ async function updateSitemap(entries){
     '/realisations':'realisations.html',
     '/contact':'contact.html',
     '/zone-intervention':'zone-intervention.html',
+    '/travaux-renovation-lorient':'travaux-renovation-lorient.html',
     '/plan-du-site':'plan-du-site.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
