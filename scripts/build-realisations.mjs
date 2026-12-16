@@ -260,7 +260,8 @@ function renderDetail(entry){
   const localPages={
     Guidel:{slug:'guidel',label:'Guidel'},
     Lorient:{slug:'lorient',label:'Lorient'},
-    'Quimperlé':{slug:'quimperle',label:'Quimperlé'}
+    'Quimperlé':{slug:'quimperle',label:'Quimperlé'},
+    Caudan:{slug:'caudan',label:'Caudan'}
   };
   const localPage=localPages[entry.city];
   const localPageBlock=localPage?`<section class="realisation-section"><h2>Travaux à ${localPage.label}</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à ${localPage.label}. <a class="text-link" href="/travaux-renovation-${localPage.slug}">Consulter les prestations et les autres chantiers réalisés à ${localPage.label}</a>.</p></section>`:'';
@@ -399,6 +400,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-guidel',
     '/travaux-renovation-lorient',
     '/travaux-renovation-quimperle',
+    '/travaux-renovation-caudan',
     '/plan-du-site',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -415,6 +417,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-guidel':'travaux-renovation-guidel.html',
     '/travaux-renovation-lorient':'travaux-renovation-lorient.html',
     '/travaux-renovation-quimperle':'travaux-renovation-quimperle.html',
+    '/travaux-renovation-caudan':'travaux-renovation-caudan.html',
     '/plan-du-site':'plan-du-site.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
