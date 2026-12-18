@@ -35,3 +35,15 @@
 .mobile-contact-bar{display:none}
 @media(max-width:620px){body.has-mobile-contact-bar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.mobile-contact-bar{position:fixed;z-index:120;left:0;right:0;bottom:0;display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,242,234,.97);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(16,42,52,.14);backdrop-filter:blur(12px)}.mobile-contact-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border-radius:999px;font-size:.9rem;font-weight:850;line-height:1.15;text-align:center}.mobile-contact-bar__call{border:1px solid var(--ink);color:var(--ink)}.mobile-contact-bar__quote{border:1px solid var(--accent);background:var(--accent);color:#fff}.has-cookie-banner .mobile-contact-bar{display:none}}
 .realisation-card.compact .realisation-card-copy .realisation-place{display:block;margin:-2px 0 12px}.service-realisation-proof{margin:0 0 24px;padding:22px 24px;border-left:3px solid var(--accent);background:var(--cream)}.service-realisation-proof p{margin:0 0 12px;color:var(--ink);font-weight:700}.service-realisation-proof ul{margin:0;padding-left:20px}.service-realisation-proof li+li{margin-top:7px}
+
+.cta-box .text-link{color:#fff;text-decoration:underline}
+.cta-box .text-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.realisation-hero .realisation-meta{color:inherit}
+@media(max-width:620px){
+  .nav{gap:8px}
+  .nav .brand{min-width:0;gap:7px}
+  .nav .btn[href^="tel:"]{display:inline-flex;flex:none;min-height:44px;padding:0 12px;font-size:0;gap:0;align-items:center}
+  .nav .btn[href^="tel:"]::after{content:"Appeler";font-size:.875rem}
+}
+@media(max-width:430px){.nav .brand small{display:none}.nav .brand{font-size:.87rem}}
+@media(max-width:355px){.nav .brand-mark{display:none}}

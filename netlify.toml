@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/build-realisations.mjs"
+  command = "node scripts/build-realisations.mjs && node scripts/validate-site.mjs && node scripts/test-analytics.mjs"
   publish = "dist"
 
 [[redirects]]

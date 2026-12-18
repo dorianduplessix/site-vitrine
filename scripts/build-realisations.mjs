@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFile,readdir,mkdir,writeFile,unlink,stat} from 'node:fs/promises';
 import {basename,dirname,join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -309,7 +310,7 @@ function serviceSection(entries,key){
 }
 
 function serviceAreaSection(){
-  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Consultez les interventions locales à <a class="text-link" href="/travaux-renovation-guidel">Guidel</a>, à <a class="text-link" href="/travaux-renovation-lorient">Lorient</a> et les <a class="text-link" href="/travaux-renovation-quimperle">petits travaux et rénovations à Quimperlé</a>.</p></section>`;
+  return `<section class="service-area"><h2>Secteur d’intervention autour de Lorient et Quimperlé</h2><p>Installé à Guidel, Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Guidel, notamment à Lorient et Quimperlé. La faisabilité du déplacement dépend de la nature et du volume des travaux. <a class="text-link" href="/zone-intervention">Consulter les communes couvertes</a>.</p><p>Consultez les interventions locales à <a class="text-link" href="/travaux-renovation-guidel">Guidel</a>, à <a class="text-link" href="/travaux-renovation-lorient">Lorient</a> et les <a class="text-link" href="/travaux-renovation-quimperle">petits travaux et rénovations à Quimperlé</a>.</p></section>`;
 }
 
 function serviceFaqSection(entries){
@@ -437,6 +438,11 @@ async function updateSitemap(entries){
     const lastmod=`<lastmod>${entry.modified||entry.date||'2026-10-21'}</lastmod>`;
     urls.push(`<url><loc>https://renovation-guidel.fr${pageUrl(entry.slug)}</loc>${lastmod}</url>`);
   }
+  const redirectsPath=join(distDir,'_redirects');
+  const manual=(await readFile(redirectsPath,'utf8')).split('# Pages HTML générées')[0].trimEnd();
+  const routes=[...staticPaths,'/mentions','/merci',...entries.map(entry=>pageUrl(entry.slug))];
+  const redirects=routes.map(route=>(route==='/'?'/index':route)+'.html  '+route+'  301!');
+  await writeIfChanged(redirectsPath,manual+'\n\n# Pages HTML générées\n'+redirects.join('\n')+'\n');
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.join('\n  ')}\n</urlset>\n`;
   await writeIfChanged(join(distDir,'sitemap.xml'),sitemap);
 }
@@ -501,6 +507,12 @@ async function updateAboutIdentity(){
   await writeIfChanged(path,html);
 }
 
+const assetVersions={};
+for(const name of ['styles.css','site.js']){
+  const bytes=await readFile(join(distDir,'assets',name));
+  assetVersions[name]=createHash('sha256').update(bytes).digest('hex').slice(0,12);
+}
+
 async function updateSharedAssetVersions(directory=distDir){
   for(const item of await readdir(directory,{withFileTypes:true})){
     const path=join(directory,item.name);
@@ -511,8 +523,7 @@ async function updateSharedAssetVersions(directory=distDir){
     if(!item.name.endsWith('.html'))continue;
     let html=await readFile(path,'utf8');
     let updated=html
-      .replace(/\/assets\/styles\.css\?v=[^"]+/g,'/assets/styles.css?v=audit-1')
-      .replace(/\/assets\/site\.js\?v=[^"]+/g,'/assets/site.js?v=mobile-cta-analytics-1')
+      .replace(/\/assets\/(styles\.css|site\.js)(?:\?v=[^"]*)?(?=")/g,(_,name)=>'/assets/'+name+'?v='+assetVersions[name])
       .replace(/(<meta property="og:image" content=")https:\/\/renovation-guidel\.fr\/assets\/brand\/logo-duplessix-multi-services\.png(">)/g,'$1https://renovation-guidel.fr/assets/brand/og-duplessix-multi-services.webp$2')
       .replace(/(<meta name="twitter:image" content=")https:\/\/renovation-guidel\.fr\/assets\/brand\/logo-duplessix-multi-services\.png(">)/g,'$1https://renovation-guidel.fr/assets/brand/og-duplessix-multi-services.webp$2')
       .replace(/<meta name="twitter:card" content="summary">/g,'<meta name="twitter:card" content="summary_large_image">');

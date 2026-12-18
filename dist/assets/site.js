@@ -53,11 +53,10 @@ const leadMarkerKey='duplessix-valid-form-submission';
 const consumeLeadMarker=()=>{
   if(!/^\/merci(?:\.html)?\/?$/.test(location.pathname))return null;
 
-  const raw=sessionStorage.getItem(leadMarkerKey);
-  sessionStorage.removeItem(leadMarkerKey);
-  if(!raw)return null;
-
   try{
+    const raw=sessionStorage.getItem(leadMarkerKey);
+    sessionStorage.removeItem(leadMarkerKey);
+    if(!raw)return null;
     const marker=JSON.parse(raw);
     const submittedAt=Number(marker.submittedAt);
     if(!Number.isFinite(submittedAt)||Date.now()-submittedAt>30*60*1000)return null;
@@ -68,7 +67,7 @@ const consumeLeadMarker=()=>{
 };
 
 const startAnalytics=()=>{
-  if(window.duplessixAnalyticsLoaded)return;
+  if(location.hostname!=='renovation-guidel.fr'||window.duplessixAnalyticsLoaded)return;
   window.duplessixAnalyticsLoaded=true;
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
@@ -117,10 +116,10 @@ const contactForm=document.querySelector('form[name="demande-devis"]');
 if(contactForm){
   contactForm.addEventListener('submit',()=>{
     const service=contactForm.elements.service?.value||'';
-    sessionStorage.setItem(leadMarkerKey,JSON.stringify({
-      submittedAt:Date.now(),
-      service
-    }));
+    if(!window.duplessixAnalyticsLoaded)return;
+    try{
+      sessionStorage.setItem(leadMarkerKey,JSON.stringify({submittedAt:Date.now(),service}));
+    }catch{ /* Le formulaire reste utilisable sans stockage. */ }
   });
 }
 
@@ -133,7 +132,9 @@ document.addEventListener('click',event=>{
     link_url:link.href,
     link_text:link.textContent.trim().replace(/\s+/g,' ').slice(0,100),
     page_path:location.pathname,
-    placement:link.closest('.mobile-contact-bar')?'mobile_sticky_bar':'page_content'
+    placement:link.closest('.mobile-contact-bar')?'mobile_sticky_bar':
+      link.closest('.nav-links')?'menu':link.closest('header')?'header':
+      link.closest('footer')?'footer':link.classList.contains('btn')?'button':'page_content'
   };
 
   if(href.startsWith('tel:')){
@@ -146,7 +147,7 @@ document.addEventListener('click',event=>{
     return;
   }
 
-  if(link.matches('a.btn[href="/contact"],a.btn[href$="/contact"],.mobile-contact-bar__quote')){
+  if(link.origin===location.origin&&/^\/contact(?:\.html)?\/?$/.test(link.pathname)){
     trackAnalyticsEvent('quote_request_click',eventDetails);
     return;
   }
@@ -157,7 +158,7 @@ document.addEventListener('click',event=>{
 });
 
 const saveConsent=value=>{
-  localStorage.setItem(consentKey,value);
+  try{localStorage.setItem(consentKey,value);}catch{}
   document.body.classList.remove('has-cookie-banner');
   closeConsentBanner();
   if(value==='granted')startAnalytics();
@@ -196,7 +197,7 @@ const addConsentSettingsLink=()=>{
   button.dataset.manageConsent='';
   button.textContent='Gérer les cookies';
   button.addEventListener('click',()=>{
-    localStorage.removeItem(consentKey);
+    try{localStorage.removeItem(consentKey);}catch{}
     location.reload();
   });
   footerLinks.appendChild(button);
@@ -204,6 +205,7 @@ const addConsentSettingsLink=()=>{
 
 addMobileContactBar();
 addConsentSettingsLink();
-const storedConsent=localStorage.getItem(consentKey);
+let storedConsent;
+try{storedConsent=localStorage.getItem(consentKey);}catch{}
 if(storedConsent==='granted')startAnalytics();
 else if(storedConsent!=='denied')showConsentBanner();
