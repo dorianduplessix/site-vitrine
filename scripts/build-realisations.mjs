@@ -14,7 +14,7 @@ const services={
   'renovation-salle-deau':{label:'Rénovation de salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Salle d’eau Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Création et rénovation de salle d’eau autour de Lorient et Quimperlé : réseaux, douche, WC, vasque, étanchéité, peinture et finitions.'},
   'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture, enduit et placo à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Peinture intérieure, reprise de murs abîmés, enduit à la chaux et pose de placo à Guidel, Lorient et Quimperlé. Découvrez les chantiers de Dorian Duplessix.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Dépannage, réparations et petits travaux autour de Lorient et Quimperlé : fixations, sanitaire, équipements et remise en état.'},
-  'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Travaux bois, fabrication de volets, abris, ponçage et lasure autour de Lorient et Quimperlé. Découvrez les réalisations publiées.'},
+  'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie extérieure à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Volets en bois à l’identique, rénovation de garde-corps, ponçage et lasure de cabanons, construction d’abris à Guidel et autour de Lorient et Quimperlé.'},
   'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Agences et bailleurs à Lorient, Guidel et Quimperlé, confiez à Dorian Duplessix les réparations en logement occupé et la remise en état entre deux locations.'}
 };
 
@@ -49,12 +49,12 @@ const serviceFaqs={
     ['Comment suivre les travaux à distance ?','Vous pouvez convenir avec Dorian, avant son passage, des points à vérifier et des photos à recevoir avec le compte rendu. Pour un équipement remplacé, vous pouvez par exemple demander une photo de la nouvelle installation.']
   ],
   'exterieurs':[
-    ['Réparez-vous les ouvrages en bois avant d’envisager leur remplacement ?','Oui. Dorian vérifie d’abord si une réparation, une consolidation ou une remise en protection reste pertinente. Le remplacement complet est proposé lorsque l’état de l’ouvrage ne permet pas une réparation cohérente.'],
-    ['Pouvez-vous fabriquer des volets à l’identique des anciens ?','Oui, selon le modèle existant et les contraintes de pose. Une réalisation publiée présente la fabrication complète de volets en bois exotique reproduits à l’identique.'],
-    ['Réalisez-vous le ponçage et la lasure des ouvrages extérieurs ?','Oui. Les interventions peuvent comprendre le décapage ou le ponçage, les réparations nécessaires puis l’application d’une nouvelle protection. Des chantiers publiés concernent notamment un cabanon et un garde-corps en bois.'],
-    ['Construisez-vous des abris et des espaces de stockage en bois ?','Oui, après validation de l’implantation, des dimensions, des supports et des contraintes du chantier. Les réalisations publiées comprennent un abri pour bois de chauffage et un local de stockage en ossature bois et panneaux OSB.'],
-    ['Intervenez-vous sur des fenêtres anciennes ?','Les réparations ponctuelles peuvent être étudiées selon l’état de la menuiserie. Une réalisation publiée présente le remplacement de carreaux simples sur des fenêtres du XVIIIe siècle avec une pose traditionnelle au mastic.'],
-    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines. Un déplacement plus éloigné reste exceptionnel et doit être validé avant le devis.']
+    ['Quelles photos envoyer pour faire réparer des volets en bois ?','Une vue des volets fermés permet de voir leur forme et leur alignement. Ajoutez si possible un gros plan des parties abîmées, notamment en bas des volets et autour des fixations. Indiquez le nombre de volets concernés et leurs dimensions approximatives.'],
+    ['Peut-on garder le même modèle de volets en les remplaçant ?','Oui, lorsque le modèle et les conditions de pose le permettent. À Inzinzac-Lochrist, Dorian a repris les dimensions et le mode d’assemblage des anciens volets pour fabriquer les nouveaux en bois exotique.'],
+    ['Faut-il décaper le bois avant de refaire une lasure ?','Cela dépend de la tenue de l’ancienne finition et de sa compatibilité avec la nouvelle lasure. À Pont-Scorff, le cabanon a été entièrement poncé. À Guidel, la rénovation du garde-corps a nécessité un décapage complet et le remplacement de certaines pièces.'],
+    ['Comment préparer un devis pour un abri en bois ?','Précisez ce que vous voulez stocker, les dimensions disponibles et la largeur de passage nécessaire. Une photo du sol et des accès aide à étudier les supports et la livraison des matériaux. L’implantation et les éventuelles démarches sont à vérifier avant de finaliser le devis.'],
+    ['Peut-on remplacer un carreau cassé sur une fenêtre ancienne ?','Oui, si l’état du cadre le permet. Sur des fenêtres du XVIIIe siècle à Nantes, Dorian a remplacé une dizaine de carreaux de simple vitrage avec une pose traditionnelle au mastic. Ce déplacement à Nantes était exceptionnel.'],
+    ['Dans quelles communes intervenez-vous pour les travaux extérieurs ?','Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Guidel, notamment à Lorient, Quimperlé, Ploemeur, Quéven, Pont-Scorff et Inzinzac-Lochrist. Pour un chantier plus éloigné, indiquez la commune dès le premier échange.']
   ]
 };
 
@@ -98,14 +98,15 @@ const serviceEvidence={
     ]
   },
   'exterieurs':{
-    intro:'Les chantiers publiés montrent des interventions de construction, de fabrication, de consolidation et de remise en état du bois, ainsi que la réparation ponctuelle de fenêtres anciennes.',
+    intro:'À Kernascléden, l’abri sert à protéger le bois de chauffage. À Guidel, le client avait besoin d’un local fermé sous un hangar, avec de grandes portes et un plancher partiel pour les étagères.',
     points:[
-      'Construction d’un abri pour bois avec couverture en bac acier imitation tuiles',
-      'Création d’un local de stockage en ossature bois et panneaux OSB',
-      'Ponçage complet et application d’une lasure sur un cabanon',
-      'Consolidation, décapage et remise en protection d’un garde-corps en bois',
-      'Fabrication de volets en bois exotique reproduits à l’identique',
-      'Remplacement de carreaux simples sur des fenêtres anciennes avec pose au mastic'
+      'Kernascléden — abri pour bois de chauffage couvert en bac acier imitation tuiles',
+      'Guidel — local de stockage en ossature bois avec parois en panneaux OSB',
+      'Pont-Scorff — ponçage complet et lasure d’un cabanon de jardin',
+      'Guidel — consolidation et rénovation d’un garde-corps en bois',
+      'Inzinzac-Lochrist — fabrication de volets en bois exotique à l’identique',
+      'Guidel — prolongement de la couverture d’un cabanon pour éloigner l’eau du mur',
+      'Nantes — remplacement de vitrages anciens au mastic lors d’un déplacement exceptionnel'
     ]
   }
 };
