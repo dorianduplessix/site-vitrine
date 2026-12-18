@@ -40,6 +40,7 @@
 .cta-box .text-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .realisation-hero .realisation-meta{color:inherit}
 @media(max-width:620px){
+  .process{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
   .nav{gap:8px}
   .nav .brand{min-width:0;gap:7px}
   .nav .btn[href^="tel:"]{display:inline-flex;flex:none;min-height:44px;padding:0 12px;font-size:0;gap:0;align-items:center}
