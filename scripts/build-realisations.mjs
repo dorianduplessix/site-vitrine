@@ -15,7 +15,7 @@ const services={
   'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture-placo Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Préparation des supports, enduit, bandes, placo et peinture intérieure autour de Lorient et Quimperlé. Intervention directe avec Dorian.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Dépannage, réparations et petits travaux autour de Lorient et Quimperlé : fixations, sanitaire, équipements et remise en état.'},
   'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Travaux bois, fabrication de volets, abris, ponçage et lasure autour de Lorient et Quimperlé. Découvrez les réalisations publiées.'},
-  'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière | Duplessix Multi-Services',seoDescription:'Maintenance et remise en état de logements autour de Lorient et Quimperlé pour propriétaires, bailleurs et agences immobilières.'}
+  'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Agences et bailleurs à Lorient, Guidel et Quimperlé, confiez à Dorian Duplessix les réparations en logement occupé et la remise en état entre deux locations.'}
 };
 
 const serviceFaqs={
@@ -41,12 +41,12 @@ const serviceFaqs={
     ['Quels travaux ne prenez-vous pas en charge ?','La faisabilité est confirmée au premier échange. Si la demande ne correspond pas aux compétences, aux assurances ou au volume de chantier adapté à l’entreprise, Dorian vous l’indique clairement avant l’établissement d’un devis.']
   ],
   'maintenance-immobiliere':[
-    ['Intervenez-vous entre deux locations ?','Oui. Plusieurs réparations, reprises de finition ou remplacements d’équipements peuvent être regroupés afin de préparer le logement avant l’arrivée d’un nouvel occupant.'],
-    ['Travaillez-vous avec les agences immobilières et les bailleurs ?','Oui. L’intervention peut être organisée avec une agence, un propriétaire bailleur ou un gestionnaire, selon une liste de travaux et un périmètre validés à l’avance.'],
-    ['Pouvez-vous intervenir directement avec le locataire ?','Oui, à condition que le propriétaire ou l’agence ait validé le périmètre et transmis les informations nécessaires pour organiser l’accès.'],
-    ['Peut-on regrouper plusieurs réparations dans un même logement ?','Oui. C’est même le fonctionnement le plus adapté pour une remise en état avant relocation ou après un état des lieux.'],
-    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines.'],
-    ['Fournissez-vous un compte rendu ?','Un retour accompagné de photographies peut être prévu pour permettre au donneur d’ordre de suivre l’intervention à distance.']
+    ['Que transmettre pour obtenir un devis après un état des lieux ?','Indiquez la commune, les réparations souhaitées pièce par pièce et la date prévue de remise des clés. Vous pouvez envoyer par e-mail les photos des défauts et les dimensions utiles. Un extrait de l’état des lieux limité aux travaux concernés suffit pour le premier échange.'],
+    ['Pouvez-vous intervenir dans un logement encore occupé ?','Oui. Une fois les travaux validés par le propriétaire ou l’agence, Dorian peut convenir du rendez-vous directement avec le locataire si vous le souhaitez.'],
+    ['Peut-on regrouper les réparations en un seul passage ?','Oui, si les fournitures sont disponibles et si les travaux le permettent. Une reprise à l’enduit suivie d’une mise en peinture peut nécessiter un second passage pour respecter le séchage.'],
+    ['Que se passe-t-il si un autre défaut apparaît au démontage ?','Dorian vous explique ce qu’il a constaté et vous demande votre accord avant toute intervention supplémentaire. Il vous indique si un autre professionnel doit intervenir.'],
+    ['Dans quel secteur intervenez-vous pour les agences et les bailleurs ?','Dorian intervient habituellement dans un rayon d’environ 30 kilomètres autour de Guidel, notamment à Lorient, Quimperlé, Ploemeur, Quéven, Caudan et Clohars-Carnoët.'],
+    ['Comment suivre les travaux à distance ?','Vous pouvez convenir avec Dorian, avant son passage, des points à vérifier et des photos à recevoir avec le compte rendu. Pour un équipement remplacé, vous pouvez par exemple demander une photo de la nouvelle installation.']
   ],
   'exterieurs':[
     ['Réparez-vous les ouvrages en bois avant d’envisager leur remplacement ?','Oui. Dorian vérifie d’abord si une réparation, une consolidation ou une remise en protection reste pertinente. Le remplacement complet est proposé lorsque l’état de l’ouvrage ne permet pas une réparation cohérente.'],
@@ -91,12 +91,12 @@ const serviceEvidence={
     ]
   },
   'maintenance-immobiliere':{
-    intro:'Les réalisations publiées montrent aussi bien le remplacement rapide d’un équipement que la remise en état complète d’un plancher fortement dégradé.',
+    intro:'À Lorient, une agence a fait remplacer une hotte dans une cuisine aménagée. À Clohars-Carnoët, un dégât des eaux a nécessité de reconstruire le plancher tout en conservant le parquet.',
     points:[
-      'Périmètre d’intervention défini avec l’agence',
-      'Dépose et remplacement de l’équipement défectueux',
-      'Photos des différentes étapes du chantier',
-      'Dépose, évacuation et reconstruction d’un plancher après un dégât des eaux'
+      'Lorient — remplacement d’une hotte intégrée au meuble de cuisine',
+      'Guidel — reprise des fixations d’un radiateur arraché du mur',
+      'Clohars-Carnoët — remplacement des lambourdes et pose de dalles OSB',
+      'Guidel — prolongement de la couverture en bac acier d’un cabanon'
     ]
   },
   'exterieurs':{
