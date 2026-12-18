@@ -12,7 +12,7 @@ const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadat
 
 const services={
   'renovation-salle-deau':{label:'Rénovation de salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Salle d’eau Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Création et rénovation de salle d’eau autour de Lorient et Quimperlé : réseaux, douche, WC, vasque, étanchéité, peinture et finitions.'},
-  'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture-placo Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Préparation des supports, enduit, bandes, placo et peinture intérieure autour de Lorient et Quimperlé. Intervention directe avec Dorian.'},
+  'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture, enduit et placo à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Peinture intérieure, reprise de murs abîmés, enduit à la chaux et pose de placo à Guidel, Lorient et Quimperlé. Découvrez les chantiers de Dorian Duplessix.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Dépannage, réparations et petits travaux autour de Lorient et Quimperlé : fixations, sanitaire, équipements et remise en état.'},
   'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Travaux bois, fabrication de volets, abris, ponçage et lasure autour de Lorient et Quimperlé. Découvrez les réalisations publiées.'},
   'maintenance-immobiliere':{label:'Maintenance immobilière',url:'/services/maintenance-immobiliere',file:'maintenance-immobiliere.html',seoTitle:'Maintenance immobilière Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Agences et bailleurs à Lorient, Guidel et Quimperlé, confiez à Dorian Duplessix les réparations en logement occupé et la remise en état entre deux locations.'}
@@ -25,12 +25,12 @@ const serviceFaqs={
     ['Le devis est-il gratuit ?','Oui, après un premier échange et, lorsque c’est nécessaire, une visite du logement.']
   ],
   'enduit-peinture-placo':[
-    ['Intervenez-vous pour reprendre un seul mur abîmé ?','Oui. L’intervention peut concerner un mur ou un plafond présentant des trous, des fissures, un ancien enduit dégradé ou une surface irrégulière. L’état du support doit être vérifié avant de définir les reprises nécessaires.'],
-    ['Quelles étapes sont prévues avant la mise en peinture ?','Selon l’état du support, la préparation peut comprendre le grattage, le rebouchage, l’enduit, le ratissage, le ponçage et l’application d’une couche d’apprêt avant les couches de finition.'],
-    ['Réalisez-vous les bandes et les finitions sur plaques de plâtre ?','Oui. Dorian réalise la pose de plaques de plâtre, les bandes à joint, l’enduit et la préparation avant peinture pour des cloisons sèches ou des reprises localisées.'],
-    ['Pouvez-vous peindre les murs et les plafonds d’un logement complet ?','Oui, selon la surface, l’état des supports et le calendrier du chantier. Un appartement rénové à Lorient a notamment reçu une couche d’apprêt puis deux couches de peinture sur les murs et les plafonds.'],
-    ['Réalisez-vous des enduits à la chaux sur des murs anciens ?','Oui, lorsque le support et le résultat recherché s’y prêtent. Une réalisation publiée présente l’application d’un enduit à la chaux en plusieurs couches sur un mur en pierre, avec une finition rustique.'],
-    ['Dans quelles communes intervenez-vous ?','La zone habituelle couvre un rayon d’environ 30 kilomètres autour de Guidel, notamment Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et les communes voisines.']
+    ['Peut-on faire réparer un seul mur abîmé ?','Oui. Dorian peut intervenir sur un seul mur ou plafond. Une photo de la pièce et un gros plan des défauts permettent de préparer le premier échange. Si le support se dégrade encore, il faut en identifier la cause avant de refaire la finition.'],
+    ['Une retouche de peinture suffit-elle après un rebouchage ?','Cela dépend de la teinte, de la brillance et de l’âge de la peinture. Même avec la référence d’origine, une retouche peut rester visible. Repeindre le mur d’un angle à l’autre permet alors de retrouver un aspect uniforme.'],
+    ['Pouvez-vous reprendre une cloison en placo après une ouverture ?','Oui. Dorian vérifie les bords de l’ouverture et les appuis disponibles pour fixer la plaque de remplacement. Il réalise ensuite les bandes et les passes d’enduit. Précisez si vous souhaitez aussi la mise en peinture.'],
+    ['Combien de couches de peinture faut-il prévoir ?','Le nombre de couches dépend du support et de la teinte choisie. Dans un appartement rénové à Lorient, Dorian a appliqué une couche d’apprêt puis deux couches de finition sur les murs et les plafonds.'],
+    ['Peut-on conserver un aspect rustique sur un mur en pierre ?','Oui. À Guidel, Dorian a recouvert un mur en pierre irrégulier avec plusieurs passes d’enduit à la chaux. La finition conserve du relief. Le choix de l’enduit dépend de l’état du mur et de la finition recherchée.'],
+    ['Quelles informations donner pour un devis de peinture intérieure ?','Indiquez la commune, les dimensions des pièces, la hauteur sous plafond et les surfaces à peindre. Précisez si les pièces sont meublées et si le devis doit inclure les plafonds, les portes ou les plinthes.']
   ],
   'petits-travaux':[
     ['Intervenez-vous pour une seule petite réparation ?','Oui, lorsque la demande entre dans le champ d’intervention et que le déplacement reste cohérent.'],
@@ -70,13 +70,11 @@ const serviceEvidence={
     ]
   },
   'enduit-peinture-placo':{
-    intro:'Les réalisations publiées illustrent la mise en peinture d’un appartement, la reprise d’un support très dégradé et la rénovation d’un mur ancien avec un enduit à la chaux.',
+    intro:'Ces trois chantiers montrent comment la préparation varie selon le support et le résultat souhaité.',
     points:[
-      'Préparation des murs et des plafonds avant mise en peinture',
-      'Application d’une couche d’apprêt puis de deux couches de peinture',
-      'Grattage, reprise d’enduit, ponçage et contrôle d’un mur ancien',
-      'Application d’un enduit à la chaux en plusieurs couches avec finition rustique',
-      'Finitions propres dans plusieurs pièces et avec différentes teintes'
+      'Quimperlé — grattage, reprise de l’enduit, ponçage et peinture d’un mur ancien',
+      'Lorient — mise en peinture des murs et plafonds dans plusieurs teintes',
+      'Guidel — enduit à la chaux en plusieurs passes sur un mur en pierre, avec une finition rustique'
     ]
   },
   'petits-travaux':{
