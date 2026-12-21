@@ -267,6 +267,7 @@ function renderDetail(entry){
     Lorient:{slug:'lorient',label:'Lorient'},
     'Quimperlé':{slug:'quimperle',label:'Quimperlé'},
     Caudan:{slug:'caudan',label:'Caudan'},
+    'Quéven':{slug:'queven',label:'Quéven'},
     'Ploemeur':{slug:'ploemeur',label:'Ploemeur'},
     'Clohars-Carnoët':{slug:'clohars-carnoet',label:'Clohars-Carnoët'}
   };
@@ -411,6 +412,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-caudan',
     '/travaux-renovation-clohars-carnoet',
     '/travaux-renovation-ploemeur',
+    '/travaux-renovation-queven',
     '/plan-du-site',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -430,6 +432,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-caudan':'travaux-renovation-caudan.html',
     '/travaux-renovation-clohars-carnoet':'travaux-renovation-clohars-carnoet.html',
     '/travaux-renovation-ploemeur':'travaux-renovation-ploemeur.html',
+    '/travaux-renovation-queven':'travaux-renovation-queven.html',
     '/plan-du-site':'plan-du-site.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
