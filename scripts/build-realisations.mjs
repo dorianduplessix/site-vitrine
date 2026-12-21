@@ -11,7 +11,7 @@ const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
 const services={
-  'renovation-salle-deau':{label:'Rénovation de salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Salle d’eau Lorient–Quimperlé | Duplessix Multi-Services',seoDescription:'Création et rénovation de salle d’eau autour de Lorient et Quimperlé : réseaux, douche, WC, vasque, étanchéité, peinture et finitions.'},
+  'renovation-salle-deau':{label:'Rénovation de salle d’eau',heading:'Rénovation de salle de bains et salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Rénovation salle de bains Lorient | Duplessix Multi-Services',seoDescription:'Rénovation de salle de bains à Lorient, Guidel et Quimperlé. Remplacement de baignoire par une douche, plomberie, équipements et finitions. Devis gratuit.'},
   'enduit-peinture-placo':{label:'Enduit, peinture & placo',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Peinture, enduit et placo à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Peinture intérieure, reprise de murs abîmés, enduit à la chaux et pose de placo à Guidel, Lorient et Quimperlé. Découvrez les chantiers de Dorian Duplessix.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux et dépannage Lorient | Duplessix Multi-Services',seoDescription:'Besoin d’un artisan pour vos petits travaux ? Fixations, réparations, plomberie et dépannage à Lorient, Guidel, Quimperlé et alentours. Devis gratuit.'},
   'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie extérieure à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Volets en bois à l’identique, rénovation de garde-corps, ponçage et lasure de cabanons, construction d’abris à Guidel et autour de Lorient et Quimperlé.'},
@@ -20,9 +20,12 @@ const services={
 
 const serviceFaqs={
   'renovation-salle-deau':[
-    ['Peut-on remplacer uniquement la douche ou le meuble ?','Oui. Une rénovation peut être partielle si les supports et les réseaux existants le permettent.'],
-    ['Dans quelles communes intervenez-vous ?','Principalement à Guidel, Lorient, Quimperlé, Quéven, Ploemeur, Hennebont et dans les communes voisines.'],
-    ['Le devis est-il gratuit ?','Oui, après un premier échange et, lorsque c’est nécessaire, une visite du logement.']
+    ['Peut-on remplacer une baignoire par une douche sans refaire tout le sol ?','Oui, si le carrelage existant peut être conservé. À Lorient, Dorian a réalisé un ragréage à l’emplacement de la baignoire pour rattraper le niveau du sol avant de poser le receveur. Le client a gardé à sa charge la finition du sol.'],
+    ['Peut-on remplacer uniquement la douche ou le meuble vasque ?','Oui. Dorian vérifie d’abord les dimensions, l’état des supports et la position des arrivées d’eau et de l’évacuation. Ces vérifications permettent de préciser quels raccordements peuvent être conservés.'],
+    ['Peut-on créer une salle d’eau dans une pièce sans arrivée d’eau ?','C’est possible si la configuration du logement permet d’acheminer l’eau chaude et l’eau froide et d’évacuer les eaux usées. À Lorient, Dorian a créé ces réseaux pour aménager une pièce avec douche, WC et meuble vasque.'],
+    ['Quelles solutions proposez-vous pour les murs de la douche ?','À Caudan, Dorian a posé des panneaux muraux et réalisé les raccords et les joints. Pour une salle d’eau carrelée à Lorient, il a préparé les supports et réalisé l’étanchéité de la douche. Un artisan partenaire a ensuite posé le carrelage.'],
+    ['Dans quelles communes intervenez-vous ?','Dorian intervient dans un rayon d’environ 30 km autour de Guidel, notamment à Lorient, Quimperlé, Caudan, Quéven, Ploemeur et Hennebont.'],
+    ['Le devis est-il gratuit et comment le préparer ?','Oui, le devis est gratuit. Indiquez la commune, les dimensions approximatives de la pièce et les équipements à conserver ou à remplacer. Après le premier échange, vous pouvez envoyer une vue d’ensemble et des photos des raccordements visibles. Une visite peut être nécessaire pour préciser les travaux.']
   ],
   'enduit-peinture-placo':[
     ['Peut-on faire réparer un seul mur abîmé ?','Oui. Dorian peut intervenir sur un seul mur ou plafond. Une photo de la pièce et un gros plan des défauts permettent de préparer le premier échange. Si le support se dégrade encore, il faut en identifier la cause avant de refaire la finition.'],
@@ -328,12 +331,13 @@ async function updateServicePages(entries){
     html=html.replace(/<meta property="og:description" content="[^"]*">/,`<meta property="og:description" content="${esc(service.seoDescription)}">`);
     html=html.replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${esc(service.seoTitle)}">`);
     html=html.replace(/<meta name="twitter:description" content="[^"]*">/,`<meta name="twitter:description" content="${esc(service.seoDescription)}">`);
+    if(service.heading)html=html.replace(/<h1>.*?<\/h1>/,`<h1>${esc(service.heading)}</h1>`);
     const pageAbsolute=absoluteUrl(service.url);
     const graph=[
       {
         '@type':'Service',
         '@id':`${pageAbsolute}#service`,
-        name:service.label,
+        name:service.heading||service.label,
         serviceType:service.label,
         description:service.seoDescription,
         url:pageAbsolute,
