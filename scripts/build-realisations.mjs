@@ -455,13 +455,13 @@ async function updateSitemap(entries){
 async function updateHomepagePerformance(){
   const path=join(distDir,'index.html');
   let html=await readFile(path,'utf8');
-  const homepageTitle='Duplessix Multi-Services | Travaux autour de Lorient';
+  const homepageTitle='Rénovation et petits travaux | Duplessix Multi-Services';
   html=html
     .replace(/<title>[^<]*<\/title>/,`<title>${homepageTitle}</title>`)
     .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${homepageTitle}">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${homepageTitle}">`)
     .replace('"url":"https://renovation-guidel.fr/assets/brand/logo-duplessix-multi-services.png","width":1254,"height":1254','"url":"https://renovation-guidel.fr/assets/brand/logo-duplessix-multi-services.png","width":384,"height":384')
-    .replace(/<h1>Vous savez qui intervient <span>chez vous\.<\/span><\/h1>/,'<h1>Artisan multiservices pour vos <span>travaux et rénovations.</span></h1>')
+    .replace(/<h1>Vous savez qui intervient <span>chez vous\.<\/span><\/h1>/,'<h1>Artisan multiservices en <span>rénovation et travaux intérieurs</span></h1>')
     .replace(/<div class="review-track" data-review-track tabindex="0" aria-label="Les 13 avis clients Google">/,'<div class="review-track" data-review-track tabindex="0" role="region" aria-label="Les 13 avis clients Google">')
     .replace(/<div class="stars" aria-label="5 étoiles sur 5">/g,'<div class="stars" role="img" aria-label="5 étoiles sur 5">');
   const preload='<link rel="preload" as="image" href="/assets/photos/dorian-duplessix-768.webp" imagesrcset="/assets/photos/dorian-duplessix-768.webp 768w, /assets/photos/dorian-duplessix.webp 1013w" imagesizes="(max-width: 900px) calc(100vw - 40px), 480px" fetchpriority="high">';
