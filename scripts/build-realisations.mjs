@@ -275,7 +275,7 @@ function renderDetail(entry){
     'Clohars-Carnoët':{slug:'clohars-carnoet',label:'Clohars-Carnoët'}
   };
   const localPage=localPages[entry.city];
-  const localPageBlock=localPage?`<section class="realisation-section"><h2>Travaux à ${localPage.label}</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à ${localPage.label}. <a class="text-link" href="/travaux-renovation-${localPage.slug}">Consulter les prestations et les autres chantiers réalisés à ${localPage.label}</a>.</p></section>`:'';
+  const localPageBlock=entry.city==='Pont-Scorff'?'<section class="realisation-section"><h2>Travaux à Pont-Scorff</h2><p><a class="text-link" href="/travaux-renovation-pont-scorff">Découvrir les prestations proposées à Pont-Scorff</a>.</p></section>':localPage?`<section class="realisation-section"><h2>Travaux à ${localPage.label}</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à ${localPage.label}. <a class="text-link" href="/travaux-renovation-${localPage.slug}">Consulter les prestations et les autres chantiers réalisés à ${localPage.label}</a>.</p></section>`:'';
   const serviceBlock=`<section class="realisation-services"><h2>Services associés</h2><div class="realisation-service-links">${linked.map(item=>`<a class="btn secondary" href="${item.url}">${esc(item.label)}</a>`).join('')}</div></section>`;
   const seoTitle=entry.seo_title||`${entry.title}${entry.city?` à ${entry.city}`:''} | Duplessix`;
   const seoDescription=entry.seo_description||`${entry.summary}${entry.city?` Chantier réalisé à ${entry.city}.`:''}`;
@@ -419,6 +419,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-larmor-plage',
     '/travaux-renovation-lanester',
     '/travaux-renovation-hennebont',
+    '/travaux-renovation-pont-scorff',
     '/plan-du-site',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -442,6 +443,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-larmor-plage':'travaux-renovation-larmor-plage.html',
     '/travaux-renovation-lanester':'travaux-renovation-lanester.html',
     '/travaux-renovation-hennebont':'travaux-renovation-hennebont.html',
+    '/travaux-renovation-pont-scorff':'travaux-renovation-pont-scorff.html',
     '/plan-du-site':'plan-du-site.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
