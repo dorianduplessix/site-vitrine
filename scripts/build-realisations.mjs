@@ -11,7 +11,7 @@ const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
 const services={
-  'renovation-salle-deau':{label:'Rénovation de salle d’eau',heading:'Rénovation de salle de bains et salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Rénovation salle de bains Lorient | Duplessix Multi-Services',seoDescription:'Rénovation de salle de bains à Lorient, Guidel et Quimperlé. Remplacement de baignoire par une douche, plomberie, équipements et finitions. Devis gratuit.'},
+  'renovation-salle-deau':{label:'Rénovation de salle d’eau',heading:'Rénovation de salle de bains et salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Rénovation de salle de bains à Guidel et Lorient | Duplessix Multi-Services',seoDescription:'Rénovation de salle de bains à Guidel, Lorient et Quimperlé. Douche à la place de la baignoire, reprise de plomberie ou création complète. Devis gratuit.'},
   'enduit-peinture-placo':{label:'Enduit, peinture & placo',heading:'Enduits et peinture intérieure',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Travaux de peinture et enduits | Duplessix Multi-Services',seoDescription:'Artisan multiservices à Guidel, Dorian Duplessix répare et lisse les murs, réalise des enduits à la chaux et peint murs et plafonds autour de Lorient et Quimperlé.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux et dépannage Lorient | Duplessix Multi-Services',seoDescription:'Besoin d’un artisan pour vos petits travaux ? Fixations, réparations, plomberie et dépannage à Lorient, Guidel, Quimperlé et alentours. Devis gratuit.'},
   'exterieurs':{label:'Extérieurs & menuiseries',url:'/services/exterieurs',file:'exterieurs.html',seoTitle:'Menuiserie extérieure à Lorient et Quimperlé | Duplessix Multi-Services',seoDescription:'Volets en bois à l’identique, rénovation de garde-corps, ponçage et lasure de cabanons, construction d’abris à Guidel et autour de Lorient et Quimperlé.'},
@@ -23,6 +23,9 @@ const serviceFaqs={
     ['Peut-on remplacer une baignoire par une douche sans refaire tout le sol ?','Oui, si le carrelage existant peut être conservé. À Lorient, Dorian a réalisé un ragréage à l’emplacement de la baignoire pour rattraper le niveau du sol avant de poser le receveur. Le client a gardé à sa charge la finition du sol.'],
     ['Peut-on remplacer uniquement la douche ou le meuble vasque ?','Oui. Dorian vérifie d’abord les dimensions, l’état des supports et la position des arrivées d’eau et de l’évacuation. Ces vérifications permettent de préciser quels raccordements peuvent être conservés.'],
     ['Peut-on créer une salle d’eau dans une pièce sans arrivée d’eau ?','C’est possible si la configuration du logement permet d’acheminer l’eau chaude et l’eau froide et d’évacuer les eaux usées. À Lorient, Dorian a créé ces réseaux pour aménager une pièce avec douche, WC et meuble vasque.'],
+    ['Peut-on installer un receveur extra-plat à la place d’une baignoire ?','Cela dépend de la hauteur disponible sous le receveur et de la pente nécessaire pour évacuer l’eau. Dorian vérifie la position de la canalisation existante et la place pour la bonde. Si le raccordement est trop haut, il peut être nécessaire de surélever le receveur.'],
+    ['Comment se déroule le remplacement d’une baignoire par une douche ?','Après la dépose de la baignoire, Dorian vérifie le sol et les murs mis à nu. Il adapte les arrivées d’eau et l’évacuation, prépare les supports et réalise l’étanchéité prévue. La pose du receveur, du revêtement mural, de la robinetterie et de la paroi suit le plan retenu pour la pièce.'],
+    ['Combien de temps la salle de bains sera-t-elle inutilisable ?','Le délai dépend des équipements à déposer, des reprises de plomberie et des temps de séchage. Un ragréage ou une reprise des murs peut prolonger le chantier. Si c’est votre seule salle de bains, signalez-le dès la visite pour prévoir les étapes et préciser quand la douche pourra être remise en service.'],
     ['Quelles solutions proposez-vous pour les murs de la douche ?','À Caudan, Dorian a posé des panneaux muraux et réalisé les raccords et les joints. Pour une salle d’eau carrelée à Lorient, il a préparé les supports et réalisé l’étanchéité de la douche. Un artisan partenaire a ensuite posé le carrelage.'],
     ['Dans quelles communes intervenez-vous ?','Dorian intervient dans un rayon d’environ 30 km autour de Guidel, notamment à Lorient, Quimperlé, Caudan, Quéven, Ploemeur et Hennebont.'],
     ['Le devis est-il gratuit et comment le préparer ?','Oui, le devis est gratuit. Indiquez la commune, les dimensions approximatives de la pièce et les équipements à conserver ou à remplacer. Après le premier échange, vous pouvez envoyer une vue d’ensemble et des photos des raccordements visibles. Une visite peut être nécessaire pour préciser les travaux.']
@@ -65,9 +68,9 @@ const serviceFaqs={
 
 const serviceEvidence={
   'renovation-salle-deau':{
-    intro:'Les chantiers publiés montrent plusieurs niveaux d’intervention : création complète, rénovation d’une pièce existante et remplacement d’une baignoire par une douche.',
+    intro:'À Lorient, découvrez la création d’une salle d’eau et le remplacement d’une baignoire par une douche. À Caudan, suivez la rénovation complète d’une salle d’eau.',
     points:[
-      'Création des évacuations d’eaux usées et des alimentations EFS et ECS',
+      'Création des évacuations d’eaux usées et des arrivées d’eau froide et d’eau chaude',
       'Dépose d’une baignoire, adaptation des réseaux et création d’un coffrage technique',
       'Pose et préparation des plaques de plâtre hydrofuges, étanchéité et revêtement mural',
       'Installation de la douche, du WC, du meuble vasque et des équipements',
