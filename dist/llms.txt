@@ -39,6 +39,7 @@ La faisabilité d’un déplacement dépend de la nature, de la durée et du vol
 
 ## Services
 
+- Rénovation partielle et remise en état d’appartement : https://renovation-guidel.fr/services/renovation-appartement
 - Rénovation de salle d’eau : https://renovation-guidel.fr/services/renovation-salle-deau
 - Enduit, peinture et cloisons sèches : https://renovation-guidel.fr/services/enduit-peinture-placo
 - Dépannage, réparations et petits travaux : https://renovation-guidel.fr/services/petits-travaux

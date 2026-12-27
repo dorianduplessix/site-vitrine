@@ -11,6 +11,21 @@ const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
 const services={
+  "renovation-appartement":{
+    "label": "Rénovation d’appartement",
+    "heading": "Rénovation d’appartement",
+    "url": "/services/renovation-appartement",
+    "file": "renovation-appartement.html",
+    "seoTitle": "Rénovation d’appartement à Lorient et Guidel | Duplessix Multi-Services",
+    "seoDescription": "Rénovation et remise en état d’appartement autour de Lorient, Guidel et Quimperlé. Peinture, enduits, plomberie, salle de bains et petits travaux. Devis gratuit.",
+    "projects": [
+      "peinture-appartement-renove",
+      "salle-eau-creation-complete",
+      "remplacement-baignoire-par-douche",
+      "remplacement-hotte-lorient",
+      "preparation-dalle-ragreage-parquet"
+    ]
+  },
   'renovation-salle-deau':{label:'Rénovation de salle d’eau',heading:'Rénovation de salle de bains et salle d’eau',url:'/services/renovation-salle-deau',file:'renovation-salle-deau.html',seoTitle:'Rénovation de salle de bains à Guidel et Lorient | Duplessix Multi-Services',seoDescription:'Rénovation de salle de bains à Guidel, Lorient et Quimperlé. Douche à la place de la baignoire, reprise de plomberie ou création complète. Devis gratuit.'},
   'enduit-peinture-placo':{label:'Enduit, peinture & placo',heading:'Enduits et peinture intérieure',url:'/services/enduit-peinture-placo',file:'enduit-peinture-placo.html',seoTitle:'Travaux de peinture et enduits | Duplessix Multi-Services',seoDescription:'Artisan multiservices à Guidel, Dorian Duplessix répare et lisse les murs, réalise des enduits à la chaux et peint murs et plafonds autour de Lorient et Quimperlé.'},
   'petits-travaux':{label:'Dépannage & petits travaux',url:'/services/petits-travaux',file:'petits-travaux.html',seoTitle:'Petits travaux et dépannage Lorient | Duplessix Multi-Services',seoDescription:'Besoin d’un artisan pour vos petits travaux ? Fixations, réparations, plomberie et dépannage à Lorient, Guidel, Quimperlé et alentours. Devis gratuit.'},
@@ -19,6 +34,15 @@ const services={
 };
 
 const serviceFaqs={
+  "renovation-appartement":[
+    ["Quel budget prévoir pour rénover un appartement ?","Deux appartements de même surface peuvent demander des travaux très différents. Repeindre des murs sains prend moins de temps que déposer un revêtement, réparer les supports et les lisser. Pour chiffrer le projet, indiquez la surface des pièces, leur état et les équipements à conserver. Dorian pourra distinguer les travaux prioritaires des options sur le devis."],
+    ["Peut-on rénover un appartement pièce par pièce ?","Oui. Pour garder une chambre disponible, vous pouvez commencer par le séjour, puis y déplacer les meubles. Si une canalisation traverse plusieurs pièces, il vaut mieux prévoir son passage avant de refaire les murs concernés."],
+    ["Quels travaux prévoir avant de remettre un appartement en location ?","Partez de l’état des lieux de sortie. Repérez les équipements en panne, les fuites et les fixations arrachées. Vérifiez ensuite les joints et les murs. Une retouche peut suffire si la teinte se raccorde bien. Sinon, repeindre le pan de mur entier évite les démarcations."],
+    ["Combien de temps faut-il pour remettre un appartement en état ?","Le délai dépend des surfaces à préparer, des temps de séchage et de la disponibilité des équipements. Entre deux locations, indiquez les dates de sortie et de remise des clés. Après visite, Dorian vous précise ce qui peut être terminé dans cet intervalle."],
+    ["Peut-on réaliser les travaux dans un appartement occupé ?","Cela dépend des pièces concernées. Il faut pouvoir dégager la zone de travail et maintenir un accès aux autres pièces. Si le logement ne possède qu’une douche ou un seul WC, la durée de leur indisponibilité est à prévoir avant de fixer les dates."],
+    ["Comment organiser les travaux si j’habite à distance ?","Pour une résidence secondaire ou un bien loué, indiquez vos dates de présence et la personne qui peut ouvrir le logement. Une vue de chaque pièce et quelques photos des défauts permettent de préparer la visite. La remise des clés et les modalités de suivi sont à convenir avec Dorian."],
+    ["Peut-on regrouper plusieurs prestations dans un même devis ?","Oui. Précisez les travaux souhaités pièce par pièce, y compris les petites réparations. Le devis délimite les interventions de Dorian et les finitions que vous gardez à votre charge. Si un autre artisan intervient, par exemple pour le carrelage, son rôle est précisé avant le chantier."]
+  ],
   'renovation-salle-deau':[
     ['Peut-on remplacer une baignoire par une douche sans refaire tout le sol ?','Oui, si le carrelage existant peut être conservé. À Lorient, Dorian a réalisé un ragréage à l’emplacement de la baignoire pour rattraper le niveau du sol avant de poser le receveur. Le client a gardé à sa charge la finition du sol.'],
     ['Peut-on remplacer uniquement la douche ou le meuble vasque ?','Oui. Dorian vérifie d’abord les dimensions, l’état des supports et la position des arrivées d’eau et de l’évacuation. Ces vérifications permettent de préciser quels raccordements peuvent être conservés.'],
@@ -279,7 +303,8 @@ function renderDetail(entry){
   };
   const localPage=localPages[entry.city];
   const localPageBlock=entry.city==='Pont-Scorff'?'<section class="realisation-section"><h2>Travaux à Pont-Scorff</h2><p><a class="text-link" href="/travaux-renovation-pont-scorff">Découvrir les prestations proposées à Pont-Scorff</a>.</p></section>':localPage?`<section class="realisation-section"><h2>Travaux à ${localPage.label}</h2><p>Cette réalisation fait partie des interventions effectuées par Duplessix Multi-Services à ${localPage.label}. <a class="text-link" href="/travaux-renovation-${localPage.slug}">Consulter les prestations et les autres chantiers réalisés à ${localPage.label}</a>.</p></section>`:'';
-  const serviceBlock=`<section class="realisation-services"><h2>Services associés</h2><div class="realisation-service-links">${linked.map(item=>`<a class="btn secondary" href="${item.url}">${esc(item.label)}</a>`).join('')}</div></section>`;
+  const associated=[...linked,...Object.values(services).filter(service=>service.projects?.includes(entry.slug)&&!linked.includes(service))];
+  const serviceBlock=`<section class="realisation-services"><h2>Services associés</h2><div class="realisation-service-links">${associated.map(item=>`<a class="btn secondary" href="${item.url}">${esc(item.label)}</a>`).join('')}</div></section>`;
   const seoTitle=entry.seo_title||`${entry.title}${entry.city?` à ${entry.city}`:''} | Duplessix`;
   const seoDescription=entry.seo_description||`${entry.summary}${entry.city?` Chantier réalisé à ${entry.city}.`:''}`;
   const articleSchema={
@@ -398,7 +423,7 @@ async function updateServicePages(entries){
     const areaBlock=`${areaStart}${serviceAreaSection()}${areaEnd}`;
     const areaPattern=new RegExp(`${areaStart}[\\s\\S]*?${areaEnd}`);
     html=areaPattern.test(html)?html.replace(areaPattern,areaBlock):html.replace(start,`${areaBlock}${start}`);
-    const block=`${start}${serviceSection(entries.filter(entry=>entry.services.includes(key)),key)}${end}`;
+    const block=`${start}${serviceSection(entries.filter(entry=>entry.services.includes(key)||service.projects?.includes(entry.slug)),key)}${end}`;
     const pattern=new RegExp(`${start}[\\s\\S]*?${end}`);
     html=pattern.test(html)?html.replace(pattern,block):html.replace('</article>',`${block}</article>`);
     await writeIfChanged(path,html);
@@ -424,6 +449,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-hennebont',
     '/travaux-renovation-pont-scorff',
     '/plan-du-site',
+    '/services/renovation-appartement',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
     '/services/petits-travaux',
@@ -448,6 +474,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-hennebont':'travaux-renovation-hennebont.html',
     '/travaux-renovation-pont-scorff':'travaux-renovation-pont-scorff.html',
     '/plan-du-site':'plan-du-site.html',
+    '/services/renovation-appartement':'services/renovation-appartement.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
     '/services/petits-travaux':'services/petits-travaux.html',
