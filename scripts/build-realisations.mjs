@@ -526,9 +526,49 @@ async function updateSitemap(entries){
   await writeIfChanged(join(distDir,'sitemap.xml'),sitemap);
 }
 
+const homeFaq=[
+  ['Quels travaux peut réaliser un artisan multiservices ?',
+    'Dorian Duplessix intervient pour les petits travaux du quotidien et les projets de rénovation intérieure et extérieure. Ses prestations comprennent la plomberie, la rénovation de salles de bains, les enduits, la peinture, les cloisons sèches, les menuiseries et les aménagements en bois.',
+    {'rénovation de salles de bains':services['renovation-salle-deau'].url,'les enduits, la peinture, les cloisons sèches':services['enduit-peinture-placo'].url,'les menuiseries et les aménagements en bois':services.exterieurs.url}],
+  ['Acceptez-vous les petits travaux et les dépannages ?',
+    'Oui. Vous pouvez solliciter Dorian pour remplacer un robinet, refixer un radiateur, réparer une porte, reprendre un mur abîmé ou remplacer un équipement défectueux. Il étudie chaque demande de petits travaux ou de dépannage selon sa nature et ses disponibilités.',
+    {'petits travaux ou de dépannage':services['petits-travaux'].url}],
+  ['Peut-on regrouper plusieurs travaux dans un même devis ?',
+    'Oui. Vous pouvez regrouper des interventions différentes, par exemple le remplacement d’un siphon, le réglage d’une porte et la pose d’étagères. Indiquez la liste des travaux dès le premier échange pour que Dorian puisse organiser les interventions et limiter les déplacements.'],
+  ['Intervenez-vous pour la rénovation d’une maison ou d’un appartement ?',
+    'Oui. Dorian réalise des travaux de rénovation intérieure pièce par pièce, de la préparation des sols à la peinture des plafonds, en passant par les cloisons et les équipements sanitaires. Vous pouvez aussi lui confier la remise en état d’un appartement avant d’emménager.',
+    {'rénovation intérieure':services['renovation-interieure'].url,'remise en état d’un appartement':services['renovation-appartement'].url}],
+  ['Intervenez-vous pour les agences immobilières et les propriétaires bailleurs ?',
+    'Oui. Dorian assure la maintenance immobilière, le dépannage en logement occupé et la remise en état entre deux locations. Il organise les interventions avec les agences, les propriétaires et les occupants.',
+    {'maintenance immobilière':services['maintenance-immobiliere'].url}],
+  ['Pouvez-vous intervenir dans une résidence secondaire en mon absence ?',
+    'Oui, après avoir convenu ensemble des travaux et des modalités d’accès au logement. Précisez vos dates de présence et qui peut remettre les clés à Dorian pour préparer une intervention avant votre arrivée ou entre deux séjours.'],
+  ['Dans quelles communes intervenez-vous ?',
+    'Dorian intervient dans un rayon habituel de 30 km autour de Guidel. Sa zone d’intervention comprend notamment Lorient, Ploemeur, Quéven, Lanester, Hennebont, Larmor-Plage, Quimperlé et Clohars-Carnoët.',
+    {'zone d’intervention':'/zone-intervention'}],
+  ['Le devis est-il gratuit et comment l’obtenir ?',
+    'Oui, le devis est gratuit. Contactez Dorian par téléphone, par e-mail ou via le formulaire du site. Précisez votre commune, les travaux envisagés et vos contraintes de délai. Une visite peut être nécessaire pour établir un devis précis.',
+    {'par téléphone':'tel:+33659735020','par e-mail':'mailto:contact@renovation-guidel.fr','formulaire du site':'/contact'}]
+];
+
+function homepageFaqSection(){
+  const rows=homeFaq.map(([question,answer,links={}])=>{
+    let html=esc(answer);
+    for(const [label,url] of Object.entries(links)){
+      html=html.replace(esc(label),`<a class="text-link" href="${esc(url)}">${esc(label)}</a>`);
+    }
+    return `<details><summary>${esc(question)}</summary><p>${html}</p></details>`;
+  });
+  return `<section class="section white" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions fréquentes</h2><div class="faq">${rows.join('')}</div></div></section>`;
+}
+
 async function updateHomepagePerformance(){
   const path=join(distDir,'index.html');
   let html=await readFile(path,'utf8');
+  const section=homepageFaqSection();
+  const previous=/<section class="section white" id="faq"[\s\S]*?<\/section>/;
+  if(previous.test(html))html=html.replace(previous,section);
+  else html=html.replace('<section class="cta">',section+'\n<section class="cta">');
   const homepageTitle='Artisan multiservices, rénovation et petits travaux | Duplessix Multi-Services';
   const homepageDescription='Artisan multiservices basé à Guidel, j’interviens autour de Lorient et Quimperlé pour vos petits travaux, rénovations intérieures, réparations et dépannages. Devis gratuit.';
   html=html
@@ -552,6 +592,14 @@ async function updateHomepagePerformance(){
     const schema=JSON.parse(seoMatch[1]);
     const business=schema['@graph']?.find(item=>item['@id']===businessId);
     if(business){
+      const faqId=absoluteUrl('/')+'#faq';
+      schema['@graph']=schema['@graph'].filter(item=>item['@id']!==faqId);
+      schema['@graph'].push({
+        '@type':'FAQPage','@id':faqId,
+        mainEntity:homeFaq.map(([name,text])=>({
+          '@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}
+        }))
+      });
       business.legalName='Dorian Vincent Henry Duplessix';
       business.foundingDate='2022';
       business.description='Dorian Duplessix, artisan multiservices basé à Guidel, intervient pour les particuliers, les bailleurs et les agences dans un rayon habituel de 30 km autour de Guidel.';
