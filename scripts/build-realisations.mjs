@@ -11,6 +11,22 @@ const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
 const services={
+  "renovation-interieure":{
+    "label": "Rénovation intérieure",
+    "heading": "Rénovation intérieure",
+    "url": "/services/renovation-interieure",
+    "file": "renovation-interieure.html",
+    "seoTitle": "Rénovation intérieure à Lorient et Guidel | Duplessix Multi-Services",
+    "seoDescription": "Travaux de rénovation intérieure à Guidel, Lorient et Quimperlé. Murs, plafonds, sols, cloisons, plomberie et aménagement intérieur. Devis gratuit.",
+    "projects": [
+      "reprise-plancher-degat-eaux-clohars",
+      "enduit-chaux-mur-pierre",
+      "mur-enduit-renove",
+      "preparation-dalle-ragreage-parquet",
+      "salle-deau-complete",
+      "peinture-appartement-renove"
+    ]
+  },
   "renovation-appartement":{
     "label": "Rénovation d’appartement",
     "heading": "Rénovation d’appartement",
@@ -34,6 +50,15 @@ const services={
 };
 
 const serviceFaqs={
+  "renovation-interieure":[
+    ["Quel budget prévoir pour une rénovation intérieure ?","Le prix dépend surtout de ce qu’il faut reprendre avant les finitions. Pour une chambre, le devis peut se limiter à la préparation des murs et à la peinture. Si le plancher est dégradé, il faut aussi chiffrer la dépose, la reprise du support et la repose du sol. Indiquez les dimensions de chaque pièce et les éléments que vous souhaitez conserver."],
+    ["Dans quel ordre effectuer les travaux de rénovation ?","On commence par examiner les supports et repérer les passages de tuyaux. Les déposes et les reprises de plancher précèdent généralement les cloisons et les raccordements. Viennent ensuite les enduits et la peinture, puis le revêtement de sol et les plinthes. Si le parquet reste en place, il est protégé dès le début."],
+    ["Peut-on rénover une maison pièce par pièce ?","Oui. Avant de commencer une chambre, vérifiez par exemple si le futur sol doit se prolonger dans le couloir. Choisir son épaisseur dès le départ permet de prévoir le raccord au seuil et le jeu sous la porte."],
+    ["Comment rénover des murs anciens ou irréguliers ?","Une fois le revêtement déposé, Dorian vérifie si le fond tient bien. Quelques défauts peuvent se reprendre localement. Pour obtenir un mur lisse, il peut être nécessaire de l’enduire sur toute sa surface. Sur un mur en pierre, un enduit à la chaux peut conserver un relief plus rustique."],
+    ["Peut-on continuer à habiter le logement pendant les travaux ?","C’est souvent possible si les travaux se limitent à une pièce. Pour un couloir, un escalier ou la seule salle d’eau du logement, il faut prévoir les périodes sans accès. Précisez dès la visite quelles pièces doivent rester utilisables."],
+    ["Peut-on conserver un parquet ancien lors d’une rénovation ?","Oui, si les lames sont en bon état et que leur assemblage permet une dépose sans trop de casse. À Clohars-Carnoët, Dorian a numéroté les lames avant de les déposer. Il a ainsi pu les remettre à leur place après avoir reconstruit le plancher."],
+    ["Peut-on regrouper plusieurs travaux avec un seul artisan ?","Oui. Dorian peut par exemple reprendre une cloison, préparer les murs, les peindre puis poser les plinthes. La visite permet de préciser les travaux qu’il réalisera lui-même, ceux que vous souhaitez faire et les éventuelles interventions d’autres artisans."]
+  ],
   "renovation-appartement":[
     ["Quel budget prévoir pour rénover un appartement ?","Deux appartements de même surface peuvent demander des travaux très différents. Repeindre des murs sains prend moins de temps que déposer un revêtement, réparer les supports et les lisser. Pour chiffrer le projet, indiquez la surface des pièces, leur état et les équipements à conserver. Dorian pourra distinguer les travaux prioritaires des options sur le devis."],
     ["Peut-on rénover un appartement pièce par pièce ?","Oui. Pour garder une chambre disponible, vous pouvez commencer par le séjour, puis y déplacer les meubles. Si une canalisation traverse plusieurs pièces, il vaut mieux prévoir son passage avant de refaire les murs concernés."],
@@ -449,6 +474,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-hennebont',
     '/travaux-renovation-pont-scorff',
     '/plan-du-site',
+    '/services/renovation-interieure',
     '/services/renovation-appartement',
     '/services/renovation-salle-deau',
     '/services/enduit-peinture-placo',
@@ -474,6 +500,7 @@ async function updateSitemap(entries){
     '/travaux-renovation-hennebont':'travaux-renovation-hennebont.html',
     '/travaux-renovation-pont-scorff':'travaux-renovation-pont-scorff.html',
     '/plan-du-site':'plan-du-site.html',
+    '/services/renovation-interieure':'services/renovation-interieure.html',
     '/services/renovation-appartement':'services/renovation-appartement.html',
     '/services/renovation-salle-deau':'services/renovation-salle-deau.html',
     '/services/enduit-peinture-placo':'services/enduit-peinture-placo.html',
