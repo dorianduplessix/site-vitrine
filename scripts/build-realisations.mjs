@@ -10,6 +10,9 @@ const outputDir=join(root,'dist','realisations');
 const distDir=join(root,'dist');
 const imageMetadata=JSON.parse(await readFile(join(root,'content','image-metadata.json'),'utf8'));
 
+const serviceTowns=['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Hennebont','Gestel','Lanester','Caudan','Larmor-Plage','Pont-Scorff','Clohars-Carnoët','Moëlan-sur-Mer','Inzinzac-Lochrist'];
+const serviceAreas=()=>serviceTowns.map(name=>({'@type':'City',name}));
+
 const services={
   "renovation-interieure":{
     "label": "Rénovation intérieure",
@@ -401,10 +404,7 @@ async function updateServicePages(entries){
         serviceType:service.label,
         description:service.seoDescription,
         url:pageAbsolute,
-        areaServed:(['petits-travaux','maintenance-immobiliere'].includes(key)
-          ? ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Gestel','Lanester','Caudan','Larmor-Plage','Pont-Scorff','Hennebont','Clohars-Carnoët']
-          : ['Guidel','Lorient','Quimperlé','Quéven','Ploemeur','Hennebont']
-        ).map(name=>({'@type':'City',name})),
+        areaServed:serviceAreas(),
         provider:{'@type':'HomeAndConstructionBusiness','@id':businessId,name:'Duplessix Multi-Services',url:'https://renovation-guidel.fr/',telephone:'+33659735020'}
       },
       breadcrumbSchema([
@@ -529,8 +529,10 @@ async function updateSitemap(entries){
 async function updateHomepagePerformance(){
   const path=join(distDir,'index.html');
   let html=await readFile(path,'utf8');
-  const homepageTitle='Rénovation et petits travaux | Duplessix Multi-Services';
+  const homepageTitle='Artisan multiservices, rénovation et petits travaux | Duplessix Multi-Services';
+  const homepageDescription='Artisan multiservices basé à Guidel, j’interviens autour de Lorient et Quimperlé pour vos petits travaux, rénovations intérieures, réparations et dépannages. Devis gratuit.';
   html=html
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g,(_,prefix)=>prefix+esc(homepageDescription)+'"')
     .replace(/<title>[^<]*<\/title>/,`<title>${homepageTitle}</title>`)
     .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${homepageTitle}">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${homepageTitle}">`)
@@ -552,6 +554,20 @@ async function updateHomepagePerformance(){
     if(business){
       business.legalName='Dorian Vincent Henry Duplessix';
       business.foundingDate='2022';
+      business.description='Dorian Duplessix, artisan multiservices basé à Guidel, intervient pour les particuliers, les bailleurs et les agences dans un rayon habituel de 30 km autour de Guidel.';
+      business.areaServed=serviceAreas();
+      business.hasOfferCatalog={
+        '@type':'OfferCatalog',
+        name:'Travaux de rénovation, entretien et dépannage',
+        itemListElement:Object.values(services).map(service=>{
+          const url=absoluteUrl(service.url);
+          return {'@type':'Offer',url,itemOffered:{
+            '@type':'Service','@id':url+'#service',url,
+            name:service.heading||service.label,serviceType:service.label,
+            description:service.seoDescription,provider:{'@id':businessId}
+          }};
+        })
+      };
       business.identifier=[
         {'@type':'PropertyValue',propertyID:'SIREN',value:'912262300'},
         {'@type':'PropertyValue',propertyID:'SIRET',value:'91226230000045'}

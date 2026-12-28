@@ -1,6 +1,6 @@
 # Duplessix Multi-Services
 
-> Entreprise artisanale indépendante de rénovation, petits travaux, dépannage et maintenance immobilière basée à Guidel, près de Lorient et Quimperlé.
+> Dorian Duplessix est artisan multiservices à Guidel. Son entreprise multiservices du bâtiment intervient autour de Lorient et Quimperlé pour les petits travaux, la rénovation, les réparations et la maintenance immobilière.
 
 ## Identité
 
@@ -25,19 +25,21 @@ Duplessix Multi-Services intervient habituellement dans un rayon d’environ 30 
 La faisabilité d’un déplacement dépend de la nature, de la durée et du volume des travaux. Les interventions plus éloignées restent exceptionnelles.
 
 - Zone détaillée : https://renovation-guidel.fr/zone-intervention
-- Petits travaux et rénovation à Guidel : https://renovation-guidel.fr/travaux-renovation-guidel
-- Petits travaux et rénovation à Lorient : https://renovation-guidel.fr/travaux-renovation-lorient
-- Petits travaux et rénovation à Quimperlé : https://renovation-guidel.fr/travaux-renovation-quimperle
+- Artisan multiservices à Guidel : https://renovation-guidel.fr/travaux-renovation-guidel
+- Artisan multiservices à Lorient : https://renovation-guidel.fr/travaux-renovation-lorient
+- Artisan multiservices à Quimperlé : https://renovation-guidel.fr/travaux-renovation-quimperle
 - Petits travaux et rénovation à Caudan : https://renovation-guidel.fr/travaux-renovation-caudan
 - Petits travaux et remise en état à Clohars-Carnoët : https://renovation-guidel.fr/travaux-renovation-clohars-carnoet
-- Petits travaux et rénovation à Ploemeur : https://renovation-guidel.fr/travaux-renovation-ploemeur
-- Petits travaux et rénovation à Quéven : https://renovation-guidel.fr/travaux-renovation-queven
+- Entreprise multiservices à Ploemeur : https://renovation-guidel.fr/travaux-renovation-ploemeur
+- Artisan pour petits travaux à Quéven : https://renovation-guidel.fr/travaux-renovation-queven
 - Petits travaux et rénovation à Larmor-Plage : https://renovation-guidel.fr/travaux-renovation-larmor-plage
 - Petits travaux et rénovation à Lanester : https://renovation-guidel.fr/travaux-renovation-lanester
-- Petits travaux et rénovation à Hennebont : https://renovation-guidel.fr/travaux-renovation-hennebont
+- Artisan multiservices à Hennebont : https://renovation-guidel.fr/travaux-renovation-hennebont
 - Petits travaux et rénovation à Pont-Scorff : https://renovation-guidel.fr/travaux-renovation-pont-scorff
 
 ## Services
+
+Les particuliers, propriétaires bailleurs et agences immobilières peuvent regrouper plusieurs demandes dans un même devis gratuit. Dorian est leur interlocuteur pour la visite et les travaux convenus.
 
 - Rénovation intérieure pièce par pièce, planchers, cloisons et finitions : https://renovation-guidel.fr/services/renovation-interieure
 
